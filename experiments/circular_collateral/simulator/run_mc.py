@@ -26,6 +26,7 @@ run_mc.py — 3,000회 계층화 Monte Carlo (01 §6.2, 03 §7).
 """
 from __future__ import annotations
 import os, sys, json, csv, hashlib, io
+import platform
 import numpy as np
 import insurance_model as M
 
@@ -50,19 +51,23 @@ def build_cohort(sim: M.InsuranceSim, rng: np.random.Generator, refund_rate: int
         maturity_month = CHECKPOINTS[i % 3]       # 12/24/36 분산
         p_delinq = 0.20 if (i % 2 == 0) else 0.05  # {5%,20%} 균형 배정
         pol = sim.create_policy(M.P_DEFAULT, limit, refund_rate, flexible, maturity_month)
-        pols.append((pol, p_delinq))
+        if pol is not None:
+            pols.append((pol, p_delinq))
     return pols
 
 
 def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
             refund_rate: int = 70, ceding_bps: int = M.CEDING_BPS,
-            write_raw_path: str | None = None, initial_reserve: int = M.RESERVE_DEFAULT):
+            write_raw_path: str | None = None, initial_reserve: int = M.RESERVE_DEFAULT,
+            settlement_only: bool = False):
     ss = np.random.SeedSequence([MASTER_SEED, cell_id, run_index])
     rng = np.random.default_rng(ss)
 
     sim = M.InsuranceSim(mask=mask, ceding_bps=ceding_bps, oracle_mode=True,
-                         initial_reserve=initial_reserve)
+                         initial_reserve=initial_reserve, settlement_only=settlement_only)
     cohort = build_cohort(sim, rng, refund_rate)
+    if not cohort:
+        raise ValueError("No issued policies for post-issue metrics. Use the underwriting report.")
     fund = M.FundSim(faucet_enabled=not (mask & M.P4),
                      income_bucket=(10_000 * M.DEC if (mask & M.P4) else 0),
                      closed_form=bool(mask & M.P4))
@@ -80,6 +85,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
     for t in range(1, MONTHS + 1):
         sim.now = t * M.MONTH_SEC
         day = t * 30
+        ceded_at_start = sim.g_ceded
         mflow = dict(cash_in=0, financed=0, ceded=0, claims_paid=0, refund_paid=0,
                      loans_out=0, loan_repaid=0, policy_ok=0, revert=0)
 
@@ -106,7 +112,6 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
                     before_c = sim.g_cash
                     sim.pay_premium(pol)
                     mflow["cash_in"] += sim.g_cash - before_c
-                    mflow["ceded"] = sim.g_ceded  # 누적(월말 diff로 보정 아래)
                 else:
                     if pol.flexible:
                         before_f = sim.g_financed
@@ -173,7 +178,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
 
         raw_rows.append([
             run_index, t, "MONTH_SUMMARY", sum(1 for p, _ in cohort if p.active), cell_id,
-            mflow["policy_ok"], 0, mflow["cash_in"], mflow["financed"], 0,
+            mflow["policy_ok"], 0, mflow["cash_in"], mflow["financed"], sim.g_ceded - ceded_at_start,
             mflow["claims_paid"], mflow["refund_paid"], mflow["loans_out"], mflow["loan_repaid"],
             sim.balance, inv["i1"], inv["i2"], inv["i3"], inv["i4"], inv["i5"], mflow["revert"],
         ])
@@ -183,7 +188,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
 
     # raw CSV 기록
     if write_raw_path:
-        with open(write_raw_path, "w", newline="") as f:
+        with open(write_raw_path, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["run_id","month","event","policies","cells","policy_ok","amount_usdc",
                         "cash_in_usdc","financed_usdc","ceded_usdc","claims_paid_usdc","refund_paid_usdc",
@@ -248,54 +253,107 @@ def allocate():
     return alloc
 
 
+def write_underwriting(out, cells, mask, refund_rate):
+    runs = applications = rejections = 0
+    with open(os.path.join(out, "underwriting_runs.csv"), "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["run_id", "cell_id", "applications", "rejected", "issued", "payment_attempts"])
+        for cell, _, _, ids in cells:
+            for run_id in ids:
+                sim = M.InsuranceSim(mask=mask)
+                rng = np.random.default_rng(np.random.SeedSequence([MASTER_SEED, cell, run_id]))
+                cohort = build_cohort(sim, rng, refund_rate)
+                rejected = sim.underwriting_rejections
+                assert len(cohort) == 0 and rejected == COHORT and sim.payment_attempts == 0
+                writer.writerow([run_id, cell, COHORT, rejected, len(cohort), sim.payment_attempts])
+                runs += 1
+                applications += COHORT
+                rejections += rejected
+    with open(os.path.join(out, "underwriting.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(engine="python-sim (J-1)", mask=mask, master_seed=MASTER_SEED,
+                       runs=runs, applications=applications, rejected=rejections,
+                       issued=applications - rejections, payment_attempts=0,
+                       post_issue_payment_cost="비교 불가", post_issue_payment_gas=None),
+                  f, indent=2, ensure_ascii=False)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=3000)
     ap.add_argument("--mask", type=int, default=0)     # 0=B0
     ap.add_argument("--refund-rate", type=int, default=70)
-    ap.add_argument("--out", default=RESULTS)
+    ap.add_argument("--out")
     ap.add_argument("--no-raw", action="store_true")
+    ap.add_argument("--settlement-only", action="store_true",
+                    help="reproduce archived P3/P_all analyses that omitted underwriting")
     args = ap.parse_args()
 
-    out = args.out
+    sensitivity = args.runs == 500 and args.refund_rate == 100
+    if args.runs != 3000 and not sensitivity:
+        ap.error("500 runs require the 100% maturity-refund sensitivity setting")
+    underwriting = bool(args.mask & M.P3) and not args.settlement_only
+    if underwriting:
+        out = args.out or os.path.join(RESULTS, "underwriting", f"mask_{args.mask}")
+    else:
+        out = args.out or (os.path.join(RESULTS, "refund_100") if sensitivity else RESULTS)
+    if args.settlement_only and (not args.out or not (args.mask & M.P3)):
+        ap.error("--settlement-only requires a P3 mask and an explicit archive directory")
+    if sensitivity and os.path.realpath(out) == os.path.realpath(RESULTS):
+        ap.error("use a separate output directory for the sensitivity study")
     raw_dir = os.path.join(out, "raw")
     os.makedirs(raw_dir, exist_ok=True)
 
     alloc = allocate()
-    total = sum(n for *_ , n in alloc)
-    json.dump({"cells": [{"cell_id": c, "lambda": l, "severity": s, "n": n} for c, l, s, n in alloc],
-               "total": total, "master_seed": MASTER_SEED},
-              open(os.path.join(out, "allocation.json"), "w"), indent=2)
-    assert total == 3000, f"allocation != 3000: {total}"
+    stride = 6 if sensitivity else 1
+    first = 1
+    cells = []
+    for c, lam, sev, n in alloc:
+        ids = range(first + (-first % stride), first + n, stride)
+        cells.append((c, lam, sev, ids))
+        first += n
+    total = sum(len(ids) for _, _, _, ids in cells)
+    assert total == args.runs
+    if underwriting:
+        write_underwriting(out, cells, args.mask, args.refund_rate)
+        return
+    with open(os.path.join(out, "allocation.json"), "w", encoding="utf-8") as f:
+        json.dump({"cells": [{"cell_id": c, "lambda": l, "severity": s, "n": len(ids)}
+                             for c, l, s, ids in cells],
+                   "total": total, "master_seed": MASTER_SEED}, f, indent=2)
 
     all_rows = []
     cp_rows = []
-    run_index = 0
-    for cell_id, lam, sev, n in alloc:
-        for _ in range(n):
-            run_index += 1
+    for cell_id, lam, sev, ids in cells:
+        for run_index in ids:
             raw_path = None if args.no_raw else os.path.join(raw_dir, f"run_{run_index:05d}.csv")
             final, cps = run_one(cell_id, run_index, lam, sev, args.mask,
-                                 refund_rate=args.refund_rate, write_raw_path=raw_path)
+                                 refund_rate=args.refund_rate, write_raw_path=raw_path,
+                                 settlement_only=args.settlement_only)
             all_rows.append(row_to_list(final))
             for cp in cps:
                 cp_rows.append(row_to_list(cp))
-            if run_index % 300 == 0:
-                print(f"  ... {run_index}/{total}", flush=True)
+            if len(all_rows) % 300 == 0:
+                print(f"  ... {len(all_rows)}/{total}", flush=True)
 
-    with open(os.path.join(out, "all_runs.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "all_runs.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(ALL_COLS); w.writerows(all_rows)
-    with open(os.path.join(out, "checkpoints.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "checkpoints.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(ALL_COLS); w.writerows(cp_rows)
 
     # MANIFEST
-    man = {"engine": "python-sim (J-1)", "mask": args.mask, "runs": run_index,
+    man = {"engine": "python-sim (J-1)", "mask": args.mask, "runs": len(all_rows),
            "master_seed": MASTER_SEED, "months": MONTHS, "cohort": COHORT,
            "refund_rate": args.refund_rate, "all_runs_rows": len(all_rows),
            "checkpoint_rows": len(cp_rows)}
-    json.dump(man, open(os.path.join(out, "MANIFEST.json"), "w"), indent=2)
-    print(f"DONE: {run_index} runs, all_runs.csv rows={len(all_rows)}")
+    if sensitivity:
+        man.update(selection="every sixth 1-based run_id from the frozen primary allocation",
+                   python=platform.python_version(), numpy=np.__version__)
+    if args.settlement_only:
+        man["underwriting"] = "omitted (historical settlement-only comparison)"
+    with open(os.path.join(out, "MANIFEST.json"), "w", encoding="utf-8") as f:
+        json.dump(man, f, indent=2)
+    print(f"DONE: {len(all_rows)} runs, all_runs.csv rows={len(all_rows)}")
 
 
 if __name__ == "__main__":

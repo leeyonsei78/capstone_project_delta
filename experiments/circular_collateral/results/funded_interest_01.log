@@ -1,0 +1,228 @@
+Compiling 8 files with Solc 0.8.20
+Solc 0.8.20 finished in 40.50s
+Compiler run successful!
+
+Ran 5 tests for test/FundedInterest.t.sol:FundedInterestTest
+[PASS] test_compound30() (gas: 443112)
+Logs:
+  additional investment gas: 145317
+
+Traces:
+  [461112] FundedInterestTest::test_compound30()
+    ├─ [86635] PatchedAltInvestmentFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0, 20000000000 [2e10])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 20000000000 [2e10])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 20000000000 [2e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 20000000000 [2e10])
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(2592001 [2.592e6])
+    │   └─ ← [Return]
+    ├─ [27095] PatchedAltInvestmentFund::previewPosition(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0) [staticcall]
+    │   └─ ← [Return] 10074237689 [1.007e10], 74237689 [7.423e7], 1
+    ├─ [18268] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 10074237689 [1.007e10]
+    ├─ [2613] PatchedAltInvestmentFund::fundAssets(0) [staticcall]
+    │   └─ ← [Return] 30000000000 [3e10]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [142319] PatchedAltInvestmentFund::invest(0, 1000000 [1e6])
+    │   ├─ emit InterestAccrued(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, interestAmount: 74237689 [7.423e7], newPrincipal: 10074237689 [1.007e10], timestamp: 2592001 [2.592e6])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000000 [1e6])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 1000000 [1e6])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Invested(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 1000000 [1e6], newPrincipal: 10075237689 [1.007e10], unlockTime: 2592001 [2.592e6], timestamp: 2592001 [2.592e6])
+    │   └─ ← [Stop]
+    ├─ emit log_named_uint(key: "additional investment gas", val: 145317 [1.453e5])
+    ├─ [108049] PatchedAltInvestmentFund::withdraw(0, 10075237689 [1.007e10])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 10075237689 [1.007e10])
+    │   │   ├─ emit Transfer(from: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10075237689 [1.007e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Withdrawn(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 10075237689 [1.007e10], newPrincipal: 0, timestamp: 2592001 [2.592e6])
+    │   └─ ← [Stop]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [16247] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2635] PatchedAltInvestmentFund::fixedAprAssets() [staticcall]
+    │   └─ ← [Return] 19925762311 [1.992e10]
+    ├─ [2604] MockUSDC::balanceOf(PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 19925762311 [1.992e10]
+    └─ ← [Return]
+
+[PASS] test_compound365() (gas: 446908)
+Logs:
+  additional investment gas: 146575
+
+Traces:
+  [464908] FundedInterestTest::test_compound365()
+    ├─ [86635] PatchedAltInvestmentFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0, 20000000000 [2e10])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 20000000000 [2e10])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 20000000000 [2e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 20000000000 [2e10])
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(31536001 [3.153e7])
+    │   └─ ← [Return]
+    ├─ [28353] PatchedAltInvestmentFund::previewPosition(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0) [staticcall]
+    │   └─ ← [Return] 10941621449 [1.094e10], 941621449 [9.416e8], 1
+    ├─ [19526] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 10941621449 [1.094e10]
+    ├─ [2613] PatchedAltInvestmentFund::fundAssets(0) [staticcall]
+    │   └─ ← [Return] 30000000000 [3e10]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [143577] PatchedAltInvestmentFund::invest(0, 1000000 [1e6])
+    │   ├─ emit InterestAccrued(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, interestAmount: 941621449 [9.416e8], newPrincipal: 10941621449 [1.094e10], timestamp: 31536001 [3.153e7])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000000 [1e6])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 1000000 [1e6])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Invested(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 1000000 [1e6], newPrincipal: 10942621449 [1.094e10], unlockTime: 31536001 [3.153e7], timestamp: 31536001 [3.153e7])
+    │   └─ ← [Stop]
+    ├─ emit log_named_uint(key: "additional investment gas", val: 146575 [1.465e5])
+    ├─ [108049] PatchedAltInvestmentFund::withdraw(0, 10942621449 [1.094e10])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 10942621449 [1.094e10])
+    │   │   ├─ emit Transfer(from: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10942621449 [1.094e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Withdrawn(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 10942621449 [1.094e10], newPrincipal: 0, timestamp: 31536001 [3.153e7])
+    │   └─ ← [Stop]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [16247] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2635] PatchedAltInvestmentFund::fixedAprAssets() [staticcall]
+    │   └─ ← [Return] 19058378551 [1.905e10]
+    ├─ [2604] MockUSDC::balanceOf(PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 19058378551 [1.905e10]
+    └─ ← [Return]
+
+[PASS] test_compound3650() (gas: 448268)
+Logs:
+  additional investment gas: 147131
+
+Traces:
+  [466268] FundedInterestTest::test_compound3650()
+    ├─ [86635] PatchedAltInvestmentFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0, 20000000000 [2e10])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 20000000000 [2e10])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 20000000000 [2e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 20000000000 [2e10])
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(315360001 [3.153e8])
+    │   └─ ← [Return]
+    ├─ [28909] PatchedAltInvestmentFund::previewPosition(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0) [staticcall]
+    │   └─ ← [Return] 24593302562 [2.459e10], 14593302562 [1.459e10], 1
+    ├─ [20082] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 24593302562 [2.459e10]
+    ├─ [2613] PatchedAltInvestmentFund::fundAssets(0) [staticcall]
+    │   └─ ← [Return] 30000000000 [3e10]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [144133] PatchedAltInvestmentFund::invest(0, 1000000 [1e6])
+    │   ├─ emit InterestAccrued(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, interestAmount: 14593302562 [1.459e10], newPrincipal: 24593302562 [2.459e10], timestamp: 315360001 [3.153e8])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000000 [1e6])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 1000000 [1e6])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Invested(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 1000000 [1e6], newPrincipal: 24594302562 [2.459e10], unlockTime: 315360001 [3.153e8], timestamp: 315360001 [3.153e8])
+    │   └─ ← [Stop]
+    ├─ emit log_named_uint(key: "additional investment gas", val: 147131 [1.471e5])
+    ├─ [108049] PatchedAltInvestmentFund::withdraw(0, 24594302562 [2.459e10])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 24594302562 [2.459e10])
+    │   │   ├─ emit Transfer(from: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 24594302562 [2.459e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Withdrawn(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 24594302562 [2.459e10], newPrincipal: 0, timestamp: 315360001 [3.153e8])
+    │   └─ ← [Stop]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [16247] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2635] PatchedAltInvestmentFund::fixedAprAssets() [staticcall]
+    │   └─ ← [Return] 5406697438 [5.406e9]
+    ├─ [2604] MockUSDC::balanceOf(PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 5406697438 [5.406e9]
+    └─ ← [Return]
+
+[PASS] test_principalRemainsAvailableWhenOtherFundOwnsIncome() (gas: 723990)
+Traces:
+  [755376] FundedInterestTest::test_principalRemainsAvailableWhenOtherFundOwnsIncome()
+    ├─ [129715] PatchedAltInvestmentFund::addFund("Other", "RE", 900, 0, 0)
+    │   ├─ emit FundCreated(fundId: 1, name: "Other", assetClass: "RE", aprBps: 900, lockupDays: 0, earlyExitPenaltyBps: 0)
+    │   └─ ← [Return] 1
+    ├─ [103747] PatchedAltInvestmentFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1, 10000000000 [1e10])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 10000000000 [1e10])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 10000000000 [1e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 1, amount: 10000000000 [1e10])
+    │   └─ ← [Stop]
+    ├─ [0] VM::warp(31536001 [3.153e7])
+    │   └─ ← [Return]
+    ├─ [19526] PatchedAltInvestmentFund::previewPositionTotals(0) [staticcall]
+    │   └─ ← [Return] 10941621449 [1.094e10]
+    ├─ [2613] PatchedAltInvestmentFund::fundAssets(0) [staticcall]
+    │   └─ ← [Return] 10000000000 [1e10]
+    ├─ [0] VM::expectRevert(Interest not funded)
+    │   └─ ← [Return]
+    ├─ [104845] PatchedAltInvestmentFund::withdraw(0, 10000000001 [1e10])
+    │   ├─ emit InterestAccrued(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, interestAmount: 941621449 [9.416e8], newPrincipal: 10941621449 [1.094e10], timestamp: 31536001 [3.153e7])
+    │   └─ ← [Revert] Interest not funded
+    ├─ [155832] PatchedAltInvestmentFund::withdraw(0, 10000000000 [1e10])
+    │   ├─ emit InterestAccrued(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, interestAmount: 941621449 [9.416e8], newPrincipal: 10941621449 [1.094e10], timestamp: 31536001 [3.153e7])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 10000000000 [1e10])
+    │   │   ├─ emit Transfer(from: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10000000000 [1e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Withdrawn(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 10000000000 [1e10], newPrincipal: 941621449 [9.416e8], timestamp: 31536001 [3.153e7])
+    │   └─ ← [Stop]
+    ├─ [2613] PatchedAltInvestmentFund::fundAssets(1) [staticcall]
+    │   └─ ← [Return] 10000000000 [1e10]
+    ├─ [103723] PatchedAltInvestmentFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 0, 941621449 [9.416e8])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 941621449 [9.416e8])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 941621449 [9.416e8])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 941621449 [9.416e8])
+    │   └─ ← [Stop]
+    ├─ [90934] PatchedAltInvestmentFund::withdraw(0, 941621449 [9.416e8])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 941621449 [9.416e8])
+    │   │   ├─ emit Transfer(from: PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 941621449 [9.416e8])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Withdrawn(investor: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], fundId: 0, amount: 941621449 [9.416e8], newPrincipal: 0, timestamp: 31536001 [3.153e7])
+    │   └─ ← [Stop]
+    ├─ [2604] MockUSDC::balanceOf(PatchedAltInvestmentFund: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   └─ ← [Return] 10000000000 [1e10]
+    └─ ← [Return]
+
+[PASS] test_reserveInterestSettledFromAssignedIncome() (gas: 422908)
+Traces:
+  [455589] FundedInterestTest::test_reserveInterestSettledFromAssignedIncome()
+    ├─ [197246] PatchedReserveFund::depositReserve(10000000000 [1e10])
+    │   ├─ [31937] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 10000000000 [1e10])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 10000000000 [1e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit ReserveDeposited(patient: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10000000000 [1e10], newPrincipal: 10000000000 [1e10], timestamp: 1)
+    │   └─ ← [Return]
+    ├─ [71175] PatchedReserveFund::depositIncome(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 1000000000 [1e9])
+    │   ├─ [14837] MockUSDC::transferFrom(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], 1000000000 [1e9])
+    │   │   ├─ emit Transfer(from: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], amount: 1000000000 [1e9])
+    │   │   └─ ← [Return] true
+    │   ├─ emit IncomeDeposited(patient: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 1000000000 [1e9])
+    │   └─ ← [Return]
+    ├─ [0] VM::warp(31536001 [3.153e7])
+    │   └─ ← [Return]
+    ├─ [16800] PatchedReserveFund::previewBalance(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496]) [staticcall]
+    │   └─ ← [Return] 10512674964 [1.051e10], 512674964 [5.126e8]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [135405] PatchedReserveFund::withdrawReserve(10512674964 [1.051e10])
+    │   ├─ emit InterestAccrued(patient: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], interestAmount: 512674964 [5.126e8], newPrincipal: 10512674964 [1.051e10], timestamp: 31536001 [3.153e7])
+    │   ├─ [12673] MockUSDC::transfer(FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], 10512674964 [1.051e10])
+    │   │   ├─ emit Transfer(from: PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a], to: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10512674964 [1.051e10])
+    │   │   └─ ← [Return] true
+    │   ├─ emit ReserveWithdrawn(patient: FundedInterestTest: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 10512674964 [1.051e10], newPrincipal: 0, timestamp: 31536001 [3.153e7])
+    │   └─ ← [Return]
+    ├─ [2321] MockUSDC::totalSupply() [staticcall]
+    │   └─ ← [Return] 100000000000 [1e11]
+    ├─ [2604] MockUSDC::balanceOf(PatchedReserveFund: [0xF62849F9A0B5Bf2913b396098F7c7019b51A820a]) [staticcall]
+    │   └─ ← [Return] 487325036 [4.873e8]
+    └─ ← [Return]
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.50ms (2.52ms CPU time)
+
+Ran 1 test suite in 7.31ms (1.50ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

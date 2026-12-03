@@ -1,0 +1,12 @@
+{
+  "engine": "python-sim (J-1)",
+  "mask": 4,
+  "master_seed": 20261129,
+  "runs": 3000,
+  "applications": 150000,
+  "rejected": 150000,
+  "issued": 0,
+  "payment_attempts": 0,
+  "post_issue_payment_cost": "비교 불가",
+  "post_issue_payment_gas": null
+}

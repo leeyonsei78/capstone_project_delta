@@ -20,7 +20,8 @@ SAMPLE = [(cid, lam, sev, ri) for cid, lam, sev, n in R.allocate() for ri in ran
 def i4_violation_rate(mask, reserve):
     viol = 0
     for cid, lam, sev, ri in SAMPLE:
-        f, _ = R.run_one(cid, ri, lam, sev, mask, write_raw_path=None, initial_reserve=reserve)
+        f, _ = R.run_one(cid, ri, lam, sev, mask, write_raw_path=None, initial_reserve=reserve,
+                         settlement_only=True)
         if f["first_i4_month"] is not None:
             viol += 1
     return viol / len(SAMPLE)
@@ -45,7 +46,8 @@ def required_reserve(mask, lo=1_000 * M.DEC, hi=20_000_000 * M.DEC, target=0.05)
 def coverage_capacity(mask, reserve=M.RESERVE_DEFAULT):
     paid = []
     for cid, lam, sev, ri in SAMPLE:
-        f, _ = R.run_one(cid, ri, lam, sev, mask, write_raw_path=None, initial_reserve=reserve)
+        f, _ = R.run_one(cid, ri, lam, sev, mask, write_raw_path=None, initial_reserve=reserve,
+                         settlement_only=True)
         paid.append(f["claims_paid"])
     return float(np.median(paid))
 
@@ -70,6 +72,7 @@ def main():
 
     rec = {
         "engine": "python-sim (J-1)",
+        "scope": "Historical settlement-only model. See mc/underwriting for preregistered P3 and P_all.",
         "versions": list(versions.keys()),
         "required_reserve_usdc": req,
         "required_reserve_i4_rate": reqrate,

@@ -4,8 +4,8 @@ pragma solidity ^0.8.20;
 // 테스트 전용 뷰 상속 — 원본 .sol은 수정하지 않는다 (03 R2).
 import "dental/DentalInsurance.sol";
 // 컴파일 대상에 포함(바이트코드 keccak 산출용) — 사용/수정하지 않음.
-import "dental/ReserveFund.sol";
-import "dental/AltInvestmentFund.sol";
+import {ReserveFund} from "dental/ReserveFund.sol";
+import {AltInvestmentFund} from "dental/AltInvestmentFund.sol";
 import "dental/ReinsurancePool.sol";
 import "dental/MockUSDC.sol";
 

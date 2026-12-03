@@ -1,5 +1,6 @@
 {
   "engine": "python-sim (J-1)",
+  "scope": "Historical settlement-only model. See mc/underwriting for preregistered P3 and P_all.",
   "versions": [
     "B0",
     "P1",

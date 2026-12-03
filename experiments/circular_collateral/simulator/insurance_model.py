@@ -73,8 +73,11 @@ class InsuranceSim:
     """DentalInsurance 단일 인스턴스의 결정적 원장."""
 
     def __init__(self, mask: int = 0, ceding_bps: int = CEDING_BPS,
-                 oracle_mode: bool = True, initial_reserve: int = RESERVE_DEFAULT):
+                 oracle_mode: bool = True, initial_reserve: int = RESERVE_DEFAULT,
+                 settlement_only: bool = False):
         self.mask = mask
+        self.settlement_only = settlement_only
+        self.underwriting_rejections = 0
         self.ceding_bps = ceding_bps
         self.oracle_mode = oracle_mode
         self.now = 0
@@ -116,7 +119,10 @@ class InsuranceSim:
         self.g_deposits += amount
 
     # ── 증권 생성 ──────────────────────────────────────────────────
-    def create_policy(self, premium, limit, refund_rate, flexible, maturity_month) -> Policy:
+    def create_policy(self, premium, limit, refund_rate, flexible, maturity_month) -> Policy | None:
+        if self.mask & P3 and not self.settlement_only and limit > P3_COVERAGE_K * self.g_cash:
+            self.underwriting_rejections += 1
+            return None
         pid = self._next_id; self._next_id += 1
         pol = Policy(id=pid, premium=premium, limit=limit, refund_rate=refund_rate,
                      flexible=flexible, maturity_month=maturity_month)

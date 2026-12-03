@@ -1,0 +1,7 @@
+Error: Compiler run failed:
+Error (6275): Source "../patched/DentalInsuranceAccountingBase.sol" not found: File outside of allowed directories. The following are allowed: "/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness/lib", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness/node_modules".
+ParserError: Source "../patched/DentalInsuranceAccountingBase.sol" not found: File outside of allowed directories. The following are allowed: "/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness/lib", "C:/test_capstone_project_delta/capstone_project_delta/experiments/circular_collateral/harness/node_modules".
+ --> ../patched/P_atomic.sol:4:1:
+  |
+4 | import {DentalInsuranceAccountingBase} from "./DentalInsuranceAccountingBase.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

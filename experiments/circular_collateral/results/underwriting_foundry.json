@@ -1,0 +1,20 @@
+{
+  "engine": "foundry",
+  "B0": {
+    "applications": 50,
+    "issued": 50,
+    "rejected": 0
+  },
+  "P3": {
+    "applications": 50,
+    "issued": 0,
+    "post_issue_payment_cost": "비교 불가",
+    "rejected": 50
+  },
+  "P_all": {
+    "applications": 50,
+    "issued": 0,
+    "post_issue_payment_cost": "비교 불가",
+    "rejected": 50
+  }
+}

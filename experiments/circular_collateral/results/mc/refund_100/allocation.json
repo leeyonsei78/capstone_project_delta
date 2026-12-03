@@ -1,0 +1,60 @@
+{
+  "cells": [
+    {
+      "cell_id": 0,
+      "lambda": 0.5,
+      "severity": 0.05,
+      "n": 55
+    },
+    {
+      "cell_id": 1,
+      "lambda": 0.5,
+      "severity": 0.18,
+      "n": 56
+    },
+    {
+      "cell_id": 2,
+      "lambda": 0.5,
+      "severity": 0.4,
+      "n": 55
+    },
+    {
+      "cell_id": 3,
+      "lambda": 2.0,
+      "severity": 0.05,
+      "n": 56
+    },
+    {
+      "cell_id": 4,
+      "lambda": 2.0,
+      "severity": 0.18,
+      "n": 55
+    },
+    {
+      "cell_id": 5,
+      "lambda": 2.0,
+      "severity": 0.4,
+      "n": 56
+    },
+    {
+      "cell_id": 6,
+      "lambda": 6.0,
+      "severity": 0.05,
+      "n": 55
+    },
+    {
+      "cell_id": 7,
+      "lambda": 6.0,
+      "severity": 0.18,
+      "n": 56
+    },
+    {
+      "cell_id": 8,
+      "lambda": 6.0,
+      "severity": 0.4,
+      "n": 56
+    }
+  ],
+  "total": 500,
+  "master_seed": 20261129
+}

@@ -11,6 +11,7 @@ evm_version = "paris"
 remappings = [
     "@openzeppelin/=node_modules/@openzeppelin/",
     "dental/=../../../blockchain-dental/contracts/",
+    "patched/=../patched/",
     "forge-std/=lib/forge-std/src/",
 ]
 fs_permissions = [{ access = "read-write", path = "../results" }]

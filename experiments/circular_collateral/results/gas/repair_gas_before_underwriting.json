@@ -1,0 +1,39 @@
+{
+  "engine": "foundry",
+  "unit": "gas",
+  "n_per_path": 1,
+  "insurance": {
+    "B0": {
+      "adminPayMaturityRefund": 89142,
+      "autoCover": 188758,
+      "submitClaim_auto": 408723
+    },
+    "P1": {
+      "adminPayMaturityRefund": 89469,
+      "autoCover": 252333,
+      "submitClaim_auto": 408961
+    },
+    "P2": {
+      "adminPayMaturityRefund": 91889,
+      "autoCover": 234543,
+      "submitClaim_auto": 409012
+    },
+    "P1_P2": {
+      "adminPayMaturityRefund": 91899,
+      "autoCover": 253358,
+      "submitClaim_auto": 409064
+    }
+  },
+  "additional_investment_by_elapsed_days": {
+    "B0": {
+      "30": 124980,
+      "365": 208060,
+      "3650": 1032092
+    },
+    "P4": {
+      "30": 142799,
+      "365": 144057,
+      "3650": 144613
+    }
+  }
+}

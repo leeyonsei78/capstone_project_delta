@@ -1,0 +1,11 @@
+Error: Compiler run failed:
+Error (2333): Identifier already declared.
+ --> src/DentalInsuranceHarness.sol:8:1:
+  |
+8 | import "dental/AltInvestmentFund.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The previous declaration is here:
+  --> ../../../blockchain-dental/contracts/ReserveFund.sol:13:1:
+   |
+13 | interface IFaucetToken {
+   | ^ (Relevant source part starts here and spans across multiple lines).

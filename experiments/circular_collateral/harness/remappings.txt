@@ -1,3 +1,4 @@
 @openzeppelin/=node_modules/@openzeppelin/
 dental/=../../../blockchain-dental/contracts/
+patched/=../patched/
 forge-std/=lib/forge-std/src/

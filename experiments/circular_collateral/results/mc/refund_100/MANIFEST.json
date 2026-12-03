@@ -1,0 +1,14 @@
+{
+  "engine": "python-sim (J-1)",
+  "mask": 0,
+  "runs": 500,
+  "master_seed": 20261129,
+  "months": 36,
+  "cohort": 50,
+  "refund_rate": 100,
+  "all_runs_rows": 500,
+  "checkpoint_rows": 1500,
+  "selection": "every sixth 1-based run_id from the frozen primary allocation",
+  "python": "3.13.3",
+  "numpy": "2.2.6"
+}

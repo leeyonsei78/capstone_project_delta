@@ -19,16 +19,14 @@
 - **온체인(Foundry 1.10.1)**: `harness/`(상속 하네스 DentalInsuranceHarness + Handler/Invariants/Spike0/Gas).
   Spike-0 4/4 PASS, 불변식 하네스(runs=256/depth=100) I1 통과·I2/I3 반례, 가스, 바이트코드 keccak.
 - 교차검증 Python vs Foundry **10/10 허용오차-0 일치**(`results/mc/crosscheck.json`).
-- 결과 핵심: I1 위반 0 / I2 100% / I3 89.3% / I4 100% / I5 100%. 수리 귀속 P1→I2,P2→I3,P3→I4,P4→I5(P_all 전부 0).
-  P3 게이트가 I4 유지 준비금 ~12.4M→~1k USDC. McNemar p<1e-16(Holm 유의).
+- B0 Python 결과: I1 위반 0 / I2 100% / I3 89.3% / I4 100% / I5 100%. 사전등록 인수 조건에서 P3와 P_all은 각각 Foundry 50/50건, Python 150,000/150,000건 거절. 발급 0건으로 후속 지급 비용 및 H5 비용 비율은 비교 불가(REPORT §5).
+- Solidity P1·P2(단독·결합)와 P4(고정APR·준비금 펀드), 회귀·가스 테스트 9건 통과. 동일 조건 가스와 P4 반올림 차이는 REPORT §5.1.
+- 만기환급률 100% B0 민감도 500회 완료. 짝지은 70% 비교군과 원자료는 REPORT §5.2 및 `results/mc/refund_100/`.
 
 ### 다음에 이어서 할 것 (TODO)
-1. **수리 P1~P4의 Solidity 패치본 작성** (현재 Python 모델로만 존재). `patched/`에 상속본으로 구현하고
-   `P_atomic(uint8 mask)` 플래그 컨트랙트로 단독/누적 측정 → 온체인 수리 전/후 불변식·가스 Δ 확보.
-2. §7.3 교차검증 확장: 9셀 × 30실행 이벤트열 전수 재생(현재는 결정적 경로·최소반례 상수만 대조).
-3. I4 fuzz 포착: Handler에 "준비금 근처 자동지급 청구 선호" 가중 추가.
-4. 만기환급율 100% 민감도 500회(01 §6.1) 실행.
-5. 논문 표/그림 확정(02 문서 런북), REPORT → 논문 반영.
+1. §7.3 교차검증 확장: 9셀 합계 30실행(셀당 3~4회) 이벤트열 전수 재생. 현재는 결정적 경로·최소반례 상수만 대조.
+2. I4 fuzz 포착: Handler에 "준비금 근처 자동지급 청구 선호" 가중 추가.
+3. 논문 표/그림 확정(02 문서 런북), REPORT → 논문 반영.
 
 ### 실행법
 - 전체 재현: `experiments/circular_collateral/run_all.sh` (forge 감지 시 온체인까지 자동).
