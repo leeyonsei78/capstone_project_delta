@@ -1,0 +1,41 @@
+# ── 의존성 ─────────────────────────────────────────────
+node_modules/
+
+# ── 환경변수·비밀값 (예시 파일만 허용) ──────────────────
+.env
+.env.*
+!.env.example
+
+# ── 빌드 산출물 ────────────────────────────────────────
+cache/
+artifacts/
+out/
+broadcast/
+typechain/
+typechain-types/
+coverage/
+coverage.json
+
+# ── 로컬 런타임 산출물 ─────────────────────────────────
+blockchain-dental/frontend/config.json
+blockchain-dental/frontend/certificates/*.pdf
+run_stdout.log
+run_stderr.log
+.services_started
+
+# ── Python ────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ── OS / 에디터 / 도구 ─────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.claude/
+
+# 주의: experiments/circular_collateral/results/ 는 재현 패키지이므로
+# 무시하지 않는다(forge 로그·원시 CSV·diff를 그대로 커밋한다).

@@ -1,0 +1,36 @@
+{
+  "name": "dental-insurance-blockchain",
+  "version": "1.0.0",
+  "description": "덴탈보험료 입금 및 보험금 지급 블록체인 시스템",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "test": "hardhat test",
+    "oracle": "node scripts/oracle-service.js",
+    "maturity": "node scripts/maturity-watcher.js",
+    "slack": "node scripts/slack-notifier.js",
+    "test-slack": "node scripts/test-slack.js",
+    "applications": "node scripts/application-review-service.js",
+    "certificates": "node scripts/certificate-service.js",
+    "reserve-monitor": "node scripts/reserve-monitor.js",
+    "email": "node scripts/email-service.js",
+    "check-secrets": "node scripts/check-secrets.js",
+    "prepare": "node scripts/install-git-hooks.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.6",
+    "@nomicfoundation/hardhat-ethers": "^3.1.3",
+    "chai": "^4.4.1",
+    "ethers": "^6.16.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.0.0",
+    "nodemailer": "^6.9.16",
+    "openai": "^7.15.0",
+    "pdfkit": "^0.20.2"
+  }
+}
