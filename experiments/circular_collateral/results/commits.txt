@@ -1,3 +1,5 @@
+45a33ab exp(circular-collateral): on-chain Foundry harness + cross-check (J-1 resolved)
+4668c6c exp(circular-collateral): MANIFEST.sha256 + refreshed diff/commits
 df91e7e exp(circular-collateral): REPORT, run_all.sh, forge-log(J-1), QUESTIONS, git_diff/commits
 90bad79 exp(circular-collateral): J-1 pipeline — model, MC(3000), spike-0, stats, capital-efficiency, figures
 e460e05 exp(preregistration): freeze hypotheses, parameters, invariants before experiment code
