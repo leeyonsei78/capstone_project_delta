@@ -1,2 +1,3 @@
+df91e7e exp(circular-collateral): REPORT, run_all.sh, forge-log(J-1), QUESTIONS, git_diff/commits
 90bad79 exp(circular-collateral): J-1 pipeline — model, MC(3000), spike-0, stats, capital-efficiency, figures
 e460e05 exp(preregistration): freeze hypotheses, parameters, invariants before experiment code
