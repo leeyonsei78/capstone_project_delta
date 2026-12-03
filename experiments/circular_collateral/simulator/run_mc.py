@@ -86,7 +86,9 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
         sim.now = t * M.MONTH_SEC
         day = t * 30
         ceded_at_start = sim.g_ceded
-        mflow = dict(cash_in=0, financed=0, ceded=0, claims_paid=0, refund_paid=0,
+        claims_at_start = sim.g_claims
+        refunds_at_start = sim.g_refunds
+        mflow = dict(cash_in=0, financed=0,
                      loans_out=0, loan_repaid=0, policy_ok=0, revert=0)
 
         # 펀드 I5 타임라인
@@ -138,9 +140,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
                 amount = min(amount, pol.limit, remaining)
                 if amount <= 0:
                     continue
-                before_pc = sim.g_claims
                 res = sim.submit_claim(pol, amount, rng.random())
-                mflow["claims_paid"] += sim.g_claims - before_pc
                 if res in ("paid", "pending_paid"):
                     mflow["policy_ok"] += 1
                 elif res.startswith("revert") or res == "gate":
@@ -148,9 +148,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
 
             # 만기
             if pol.active and sim.now >= pol.maturity_month * M.MONTH_SEC and not pol.maturity_paid and pol.total_paid > 0:
-                before_pr = sim.g_refunds
                 sim.maturity_refund(pol)
-                mflow["refund_paid"] += sim.g_refunds - before_pr
 
         # 펀드 월별 이자 확정 + I5 평가 (확정 전 미확정이자 존재 → 구조적 위반)
         if fund.fixed and fund_started:
@@ -179,7 +177,7 @@ def run_one(cell_id: int, run_index: int, lam: float, sev: float, mask: int,
         raw_rows.append([
             run_index, t, "MONTH_SUMMARY", sum(1 for p, _ in cohort if p.active), cell_id,
             mflow["policy_ok"], 0, mflow["cash_in"], mflow["financed"], sim.g_ceded - ceded_at_start,
-            mflow["claims_paid"], mflow["refund_paid"], mflow["loans_out"], mflow["loan_repaid"],
+            sim.g_claims - claims_at_start, sim.g_refunds - refunds_at_start, mflow["loans_out"], mflow["loan_repaid"],
             sim.balance, inv["i1"], inv["i2"], inv["i3"], inv["i4"], inv["i5"], mflow["revert"],
         ])
 

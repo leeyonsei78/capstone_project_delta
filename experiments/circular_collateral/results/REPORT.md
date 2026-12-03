@@ -18,6 +18,7 @@ Foundry 1.10.1 설치 후 온체인 재수행(원본 .sol 미수정, 상속 하�
   I4는 결정적 테스트로 입증. I3 반례는 forge가 **7콜로 자동 축소**(createPolicy→pay→pay→advance→
   autoCover→repay→requestLoan ⇒ loan 1.68 > cap 1.12). `invariant/onchain_invariants.md`.
 - **교차검증**(§7.3): Python J-1 vs Foundry **10/10 허용오차-0 일치**(`mc/crosscheck.json`).
+- **§7.3 보강 교차검증**: 등록 배분에서 선택한 30개 실행 ID(9셀 × 3 + 셀 0·4·8의 추가 1회)를 동일한 8개 이벤트열로 재생했다. Python J-1과 Solidity 0.8.20을 Hardhat 로컬 EVM에서 실행한 결과, 잔액·장부 보험료·지급 청구·누적납입·누적청구·증권 활성상태·대출 상태·대출금의 **30/30 실행, 8/8 필드 허용오차-0 일치**(`mc/crosscheck30_python.json`, `mc/crosscheck30_hardhat.json`). Foundry용 동일 테스트 소스는 `harness/test/Crosscheck30.t.sol`에 보존했으나 이 Windows 세션에서는 SVM 홈 탐색 오류로 재컴파일하지 못했다.
 - **가스**(§8.2, `gas/gas_report.json`): autoCover 186,491 · submitClaim(auto) 409,593 ·
   requestPolicyLoan 184,271 · adminPayMaturityRefund 89,304 · **_compound 30d/365d/3650d =
   125k/208k/1,032k gas**(O(경과일) 루프 = D9, P4의 폐형식 교체 근거).
@@ -115,12 +116,10 @@ Python J-1로 B0 주 분석의 매 여섯 번째 실행 ID(6~3,000)를 선택했
 - `MANIFEST.sha256` 참조. 주요: `mc/raw/run_00001.csv`..`run_03000.csv`(3,000), `mc/all_runs.csv`(3,000행),
   `mc/checkpoints.csv`(9,000행=3,000×{12,24,36}), `mc/variants/{P1..P_all}/all_runs.csv`,
   `stats/*.json`, `spike0/*`, `invariant/minimal_sequences.md`, `figures/F1..F5.png`,
-  `capital_efficiency.json`, `git_diff.patch`, `commits.txt`.
+  `capital_efficiency.json`, `mc/crosscheck30_*.json`, `git_diff.patch`, `commits.txt`.
 
 ## 7. 하지 못한 것 / 확인되지 않은 것 (정직하게)
-1. **온체인 수행 완료, 일부 축소**: Foundry 1.10.1로 ①Solidity Spike-0(4/4 PASS) ②불변식 fuzz(runs256/depth100:
-   I1 PASS·I2·I3 반례) ③교차검증(허용오차 0, 10/10) ④가스 ⑤바이트코드 keccak **완료**.
-   §7.3은 9셀을 합쳐 총 30실행(셀당 3~4회)의 전체 이벤트열 대조를 요구하며 아직 미수행이다. I4의 랜덤 fuzz 포착도 남아 있다. P3와 P_all의 온체인 검증 범위는 신규 인수까지이며, 발급을 전제로 하는 지급 게이트의 실행 및 비용은 비교 불가다.
+1. **온체인 수행 범위**: Foundry 1.10.1로 ①Solidity Spike-0(4/4 PASS) ②불변식 fuzz(runs256/depth100: I1 PASS·I2/I3 반례) ③기존 결정적 교차검증(10/10) ④가스 ⑤바이트코드 keccak을 완료했다. §7.3 보강분은 같은 30개 선택 실행 ID와 고정 이벤트열을 Hardhat 로컬 EVM에서 재생해 30/30, 8/8 필드 일치를 확인했다. Foundry용 `Crosscheck30.t.sol`은 작성했으나 이 Windows 세션의 SVM 홈 탐색 오류로 새 테스트를 컴파일하지 못했다. 이 보강분은 원래 3,000회 확률적 이벤트열을 온체인에서 그대로 재생한 결과가 아니라, 동일 상태전이를 검증하는 결정적 프로브다. I4의 랜덤 fuzz 가중치는 사용자 결정으로 범위에서 제외했다. P3와 P_all의 온체인 검증 범위는 신규 인수까지이며, 발급을 전제로 하는 지급 게이트의 실행 및 비용은 비교 불가다.
 2. **행동 모형 가정**: 납입/대환/상환/약관대출 uptake(3%/월)/청구/만기 타임라인은 run_mc.py에 문서화한
    가정이다. 사전 고정 파라미터(λ, s, P, 한도, 준비금, 시드 등)는 바꾸지 않았으나, 행동 가정 자체는
    온체인 교차검증으로 확정되어야 한다.

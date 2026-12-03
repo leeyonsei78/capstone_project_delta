@@ -256,8 +256,11 @@ python3 experiments/circular_collateral/simulator/run_mc.py \
   --out experiments/circular_collateral/results/mc
 
 # ── 7. 온체인 교차검증 (30 실행) ────────────────
-python3 experiments/circular_collateral/simulator/crosscheck.py \
-  --sample experiments/circular_collateral/results/mc/sample_30.json
+python3 experiments/circular_collateral/simulator/crosscheck30.py --write-expected
+# 동일 이벤트열을 Solidity 0.8.20 로컬 EVM에서 재생한 뒤
+# `CROSSCHECK_NODE_ROOT`와 `CROSSCHECK_SOLC_ROOT`를 임시 설치 경로로 지정해
+# `harness/crosscheck30_hardhat.cjs`를 실행한다.
+python3 experiments/circular_collateral/simulator/crosscheck30.py --compare
 
 # ── 8. 통계 ────────────────────────────────────
 python3 experiments/circular_collateral/simulator/stats.py \
