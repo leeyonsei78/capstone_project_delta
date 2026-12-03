@@ -1,0 +1,14 @@
+# forge test -vvvv — FULL RAW LOG
+
+STATUS: N/A (J-1)
+REASON: Foundry/forge is not installed in this environment and the remote installer
+        (curl | bash) is blocked by the security classifier. See results/DEVIATIONS.md
+        (D-2026-12-03-01). No forge output is fabricated here.
+
+The on-chain Spike-0 Solidity gates (03 §4), the Foundry invariant harness (03 §5,
+runs=256/depth=100), the on-chain cross-check (03 §7.3), and gas measurement (03 §8.2)
+are PENDING an EVM toolchain. They were executed instead via the faithful Python ledger
+(engine: "python-sim (J-1)"): see results/spike0/, results/invariant/minimal_sequences.md,
+results/mc/, results/stats/, results/capital_efficiency.json.
+
+To produce this log for real: install Foundry (or Hardhat+ethers) and re-run §4/§5/§7.3/§8.2.

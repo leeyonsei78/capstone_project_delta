@@ -1,0 +1,24 @@
+{
+  "engine": "python-sim (J-1)",
+  "B0_faucet": {
+    "fixed_apr_withdraw_reverted": false,
+    "revert_reason": "",
+    "i5_violated": true,
+    "alt_balance_usdc": 10000,
+    "projected_fixed_usdc": 10149,
+    "required_usdc": 10149,
+    "available_usdc": 10000,
+    "pool_assets_usdc": 10000
+  },
+  "real_token_no_faucet": {
+    "fixed_apr_withdraw_reverted": true,
+    "revert_reason": "Transfer failed (미확정 이자 미발행분 미보유)",
+    "i5_violated": true,
+    "alt_balance_usdc": 10000,
+    "projected_fixed_usdc": 10149,
+    "required_usdc": 10149,
+    "available_usdc": 10000,
+    "pool_assets_usdc": 10000
+  },
+  "note": "faucet 모드(B0)에서는 인출 시 이자를 발행해 인출이 성공하나, I5 불변식은 미확정 이자가 실예치로 뒷받침되지 않아 위반. 실토큰(파우셋 제거)에서는 고정APR 인출이 revert — '발행 의존 회계'(D9)의 실패 모드. P4가 닫음."
+}

@@ -1,0 +1,17 @@
+{
+  "calls": [
+    "depositFunds(50k)",
+    "createPolicy",
+    "payPremium",
+    "submitClaim(20%=50k)->autoPay",
+    "submitClaim(20%=50k)->revert(balance)"
+  ],
+  "min_state_changing_calls": 5,
+  "result": {
+    "claim1": "paid",
+    "claim2": "revert_balance",
+    "balance_usdc": 95,
+    "unpaid_usdc": 50000
+  },
+  "violated": true
+}

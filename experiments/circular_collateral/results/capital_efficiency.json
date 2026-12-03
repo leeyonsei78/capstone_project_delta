@@ -1,0 +1,48 @@
+{
+  "engine": "python-sim (J-1)",
+  "versions": [
+    "B0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P_all"
+  ],
+  "required_reserve_usdc": {
+    "B0": 12378158,
+    "P1": 12378158,
+    "P2": 12387007,
+    "P3": 1076,
+    "P4": 12378158,
+    "P_all": 1076
+  },
+  "required_reserve_i4_rate": {
+    "B0": 0.0481,
+    "P1": 0.0481,
+    "P2": 0.0481,
+    "P3": 0.0,
+    "P4": 0.0481,
+    "P_all": 0.0
+  },
+  "required_reserve_feasible": {
+    "B0": true,
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P_all": true
+  },
+  "coverage_capacity_usdc": {
+    "B0": 85029.025489,
+    "P1": 85029.025489,
+    "P2": 85104.101315,
+    "P3": 85062.454994,
+    "P4": 85029.025489,
+    "P_all": 85024.838038
+  },
+  "capital_increase_pct_Pall_vs_B0": -99.99,
+  "coverage_decrease_pct_Pall_vs_B0": 0.0,
+  "method": "binary search on initial reserve to keep I4 with 95% confidence (270-scenario sample)",
+  "n_scenarios": 270,
+  "note": "B0는 온체인 지급능력 게이트가 없어 I4를 유지하려면 최악 청구 유출을 모두 선지급할 준비금이 필요(매우 큼). P_all(P3 게이트)은 50,000에서도 I4를 유지하되 게이트가 초과 지급을 막아 보장능력(실지급 청구)이 감소 — 자본효율↔보장능력 트레이드오프."
+}

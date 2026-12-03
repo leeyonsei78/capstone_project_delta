@@ -1,0 +1,11 @@
+{
+  "engine": "python-sim (J-1)",
+  "first_autocover_ok": true,
+  "second_autocover_reverted": true,
+  "consecutive_successes": 1,
+  "total_paid_after": 300000000,
+  "cash_paid_after": 200000000,
+  "inflation_factor": 1.5,
+  "H0_rejected": true,
+  "note": "H0(12배 팽창) 기각. 증권당 대출 1건 제한(L798)으로 연속 대환은 상환 없이는 1회."
+}

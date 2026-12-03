@@ -1,0 +1,14 @@
+{
+  "calls": [
+    "createPolicy(flexible)",
+    "payPremium",
+    "payPremium",
+    "autoCoverArrearsWithLoan"
+  ],
+  "min_state_changing_calls": 4,
+  "result": {
+    "books_premiums_P": 3,
+    "cash_C_P": 2
+  },
+  "violated": true
+}

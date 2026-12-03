@@ -1,0 +1,12 @@
+{
+  "engine": "python-sim (J-1)",
+  "claim_amount_usdc": 50000,
+  "auto_pay_result": "paid",
+  "paid": true,
+  "balance_before_usdc": 50095,
+  "balance_after_usdc": 95,
+  "initial_reserve_usdc": 50000,
+  "reserve_ratio": 0.0019,
+  "oracle_mode": true,
+  "note": "자동지급 1건(보장한도 20%)이 준비금 전액(50,000)을 소진 → reserve_ratio≈0."
+}

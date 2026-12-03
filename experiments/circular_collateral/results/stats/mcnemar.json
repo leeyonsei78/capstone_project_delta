@@ -1,0 +1,207 @@
+{
+  "engine": "python-sim (J-1)",
+  "method": "McNemar exact (binomial), Holm correction",
+  "n_comparisons": 20,
+  "comparisons": [
+    {
+      "invariant": "i1",
+      "patch": "P1",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i1",
+      "patch": "P2",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i1",
+      "patch": "P3",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i1",
+      "patch": "P4",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i2",
+      "patch": "P1",
+      "b": 3000,
+      "c": 0,
+      "p": 0.0,
+      "note": "",
+      "p_holm": 0.0,
+      "reject_at_0.05_holm": true
+    },
+    {
+      "invariant": "i2",
+      "patch": "P2",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i2",
+      "patch": "P3",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i2",
+      "patch": "P4",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i3",
+      "patch": "P1",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i3",
+      "patch": "P2",
+      "b": 2679,
+      "c": 0,
+      "p": 0.0,
+      "note": "",
+      "p_holm": 0.0,
+      "reject_at_0.05_holm": true
+    },
+    {
+      "invariant": "i3",
+      "patch": "P3",
+      "b": 43,
+      "c": 234,
+      "p": 5.676559703537013e-33,
+      "note": "",
+      "p_holm": 9.08249552565922e-32,
+      "reject_at_0.05_holm": true
+    },
+    {
+      "invariant": "i3",
+      "patch": "P4",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i4",
+      "patch": "P1",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i4",
+      "patch": "P2",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i4",
+      "patch": "P3",
+      "b": 3000,
+      "c": 0,
+      "p": 0.0,
+      "note": "",
+      "p_holm": 0.0,
+      "reject_at_0.05_holm": true
+    },
+    {
+      "invariant": "i4",
+      "patch": "P4",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i5",
+      "patch": "P1",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i5",
+      "patch": "P2",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i5",
+      "patch": "P3",
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "note": "no discordant pairs",
+      "p_holm": 1.0,
+      "reject_at_0.05_holm": false
+    },
+    {
+      "invariant": "i5",
+      "patch": "P4",
+      "b": 3000,
+      "c": 0,
+      "p": 0.0,
+      "note": "",
+      "p_holm": 0.0,
+      "reject_at_0.05_holm": true
+    }
+  ]
+}

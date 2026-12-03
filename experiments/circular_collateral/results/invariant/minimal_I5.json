@@ -1,0 +1,13 @@
+{
+  "calls": [
+    "invest(fixedAPR, lockup0)",
+    "<elapse 30d>",
+    "(no accrue) checkInvariant"
+  ],
+  "min_state_changing_calls": 1,
+  "result": {
+    "projected_usdc": 10074,
+    "backing_usdc": 10000
+  },
+  "violated": true
+}

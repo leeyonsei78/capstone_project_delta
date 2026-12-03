@@ -1,0 +1,17 @@
+{
+  "calls": [
+    "createPolicy(flexible)",
+    "payPremium",
+    "payPremium",
+    "autoCoverArrearsWithLoan",
+    "repayPolicyLoan",
+    "requestPolicyLoan(getMaxLoan)"
+  ],
+  "min_state_changing_calls": 6,
+  "result": {
+    "loan_P": 1.68,
+    "cash_cap_P": 1.12,
+    "maxloan_B0_P": 1.68
+  },
+  "violated": true
+}

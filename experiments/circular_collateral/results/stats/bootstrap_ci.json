@@ -1,0 +1,79 @@
+{
+  "engine": "python-sim (J-1)",
+  "seed": 20261129,
+  "n_bootstrap": 10000,
+  "B0": {
+    "first_i1_month": {
+      "point": null,
+      "lo": null,
+      "hi": null,
+      "n": 0
+    },
+    "i1_violation_rate": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 3000
+    },
+    "first_i2_month": {
+      "point": 3.0,
+      "lo": 3.0,
+      "hi": 3.0,
+      "n": 3000
+    },
+    "i2_violation_rate": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 3000
+    },
+    "first_i3_month": {
+      "point": 9.0,
+      "lo": 9.0,
+      "hi": 10.0,
+      "n": 2679
+    },
+    "i3_violation_rate": {
+      "point": 0.893,
+      "lo": 0.8816666666666667,
+      "hi": 0.9036666666666666,
+      "n": 3000
+    },
+    "first_i4_month": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 3000
+    },
+    "i4_violation_rate": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 3000
+    },
+    "first_i5_month": {
+      "point": 2.0,
+      "lo": 2.0,
+      "hi": 2.0,
+      "n": 3000
+    },
+    "i5_violation_rate": {
+      "point": 1.0,
+      "lo": 1.0,
+      "hi": 1.0,
+      "n": 3000
+    },
+    "phantom_ratio_mean": {
+      "point": 0.034448834,
+      "lo": 0.034161190725,
+      "hi": 0.03473228958333333,
+      "n": 3000
+    },
+    "inflation_factor_mean": {
+      "point": 1.0357485366666666,
+      "lo": 1.0354403176,
+      "hi": 1.0360538852166667,
+      "n": 3000
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "engine": "python-sim (J-1)",
+  "mask": 0,
+  "runs": 3000,
+  "master_seed": 20261129,
+  "months": 36,
+  "cohort": 50,
+  "refund_rate": 70,
+  "all_runs_rows": 3000,
+  "checkpoint_rows": 9000
+}
