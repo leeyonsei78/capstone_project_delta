@@ -4,7 +4,24 @@
 
 ---
 
-## D-2026-12-03-01 — Foundry(온체인) 미가용 → J-1 대안 채택
+## D-2026-12-03-03 — Foundry 설치 완료 → 온체인 수행(J-1 해소, 일부 제외)
+
+- **경과**: 사용자가 Foundry 1.10.1을 직접 설치. OpenZeppelin v5.6.1(npm)·forge-std(git clone) 확보,
+  solc 0.8.20 + `via_ir=true`(원본이 stack-too-deep → 원본 수정 없이 컴파일 옵션으로 해결), optimizer runs=1.
+- **온체인 수행 완료**:
+  - §4 Spike-0 Solidity 게이트 G1/G2/I4/G3 — `harness/test/Spike0.t.sol` 4/4 PASS.
+  - §5 Foundry 불변식 하네스 — `runs=256, depth=100` : I1 PASS(건전성), I2·I3 탐지(반례), I4 결정적 입증.
+  - §8.2 가스 측정 — `harness/test/Gas.t.sol` → `gas/gas_report.json`(autoCover 186k, submitClaim 410k,
+    _compound 30d/365d/3650d = 125k/208k/1,032k = O(일수) D9).
+  - §7.3 교차검증 — `mc/crosscheck.json` : Python J-1 vs Foundry **10/10 허용오차-0 일치**(G1/G2/I2/I3).
+  - `env.json` 바이트코드 keccak256 5종 산출(J-1 때 N/A였던 항목 해소).
+- **여전히 제외/축소**:
+  - §7.3 "9셀 30실행 이벤트열 전수 재생"은 미구현(결정적 경로·최소반례 상수로 허용오차-0 대조). 후속 확장.
+  - I4 랜덤 fuzz 미포착(2-청구 연쇄) → 결정적 테스트로 대체 입증(`onchain_invariants.md`).
+  - 수리 P1~P4는 Python 모델로만 구현(Solidity 패치본 미작성) — RQ3 자본효율·귀속은 Python 기준.
+- **원본 보존(R2)**: `blockchain-dental/*.sol` 미수정. 하네스는 상속(DentalInsuranceHarness)만 추가.
+
+## D-2026-12-03-01 — Foundry(온체인) 미가용 → J-1 대안 채택 (※ D-...-03으로 부분 해소됨)
 
 - **사유**: 실행 환경(Windows 11, Git Bash)에 Foundry(`forge`)가 설치돼 있지 않고,
   공식 설치 경로(`curl … | bash`, 원격 스크립트 실행)가 이 환경의 보안 분류기에 의해 차단됨.

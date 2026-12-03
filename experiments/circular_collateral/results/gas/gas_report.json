@@ -1,14 +1,1 @@
-{
-  "engine": "python-sim (J-1)",
-  "status": "N/A",
-  "reason": "Foundry/EVM 미가용 — 가스는 측정하지 않는다(DEVIATIONS D-2026-12-03-01). 날조 금지.",
-  "functions_pending_onchain": [
-    "autoCover",
-    "submitClaim_auto",
-    "payMaturityRefund",
-    "compound(30|365|3650)",
-    "requestPolicyLoan",
-    "settle"
-  ],
-  "unit": "gas"
-}
+{"engine":"foundry","unit":"gas","autoCover":186491,"submitClaim_auto":409593,"requestPolicyLoan":184271,"repayPolicyLoan":66813,"adminPayMaturityRefund":89304,"compound_30d":125111,"compound_365d":208203,"compound_3650d":1032235,"note":"_compound is O(daysElapsed) day-loop (D9); gas grows ~linearly with elapsed days."}

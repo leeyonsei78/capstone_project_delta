@@ -1,0 +1,21 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["node_modules", "lib"]
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+solc = "0.8.20"
+evm_version = "paris"
+remappings = [
+    "@openzeppelin/=node_modules/@openzeppelin/",
+    "dental/=../../../blockchain-dental/contracts/",
+    "forge-std/=lib/forge-std/src/",
+]
+fs_permissions = [{ access = "read-write", path = "../results" }]
+
+[invariant]
+runs = 256
+depth = 100
+fail_on_revert = false

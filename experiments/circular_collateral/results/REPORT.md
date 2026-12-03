@@ -8,8 +8,20 @@
 - PREREG_COMMIT = `e460e05f372abca1be5264a45a79a805fe854590`
 - HEAD(실행 브랜치 `exp/circular-collateral-fix`) = 커밋 `commits.txt` 참조
 - Python 3.11.9 / numpy 2.4.6 / scipy 1.17.1 / pandas 3.1.2 / statsmodels 0.15.0
-- solc 0.8.20(설정값, 바이너리 미설치), **Foundry 미사용** — 사유: 설치 경로 차단(§환경), J-1 전환.
+- solc 0.8.20(via_ir, optimizer runs=1), **Foundry 1.10.1 사용**(온체인 수행, §1b). OZ 5.6.1 / forge-std.
 - 마스터 시드 20261129. 자세히는 `env.json`.
+
+## 1b. 온체인(Foundry) 수행 — J-1 해소 (`harness/`, `forge_test_full.log`, `crosscheck.json`)
+Foundry 1.10.1 설치 후 온체인 재수행(원본 .sol 미수정, 상속 하네스만 추가; via_ir로 컴파일).
+- **Spike-0 Solidity 게이트**(§4): G1·G2·I4·G3 **4/4 PASS**(`harness/test/Spike0.t.sol`).
+- **Foundry 불변식 하네스**(§5, `runs=256, depth=100`): **I1 PASS**(건전성), **I2·I3 반례 탐지**,
+  I4는 결정적 테스트로 입증. I3 반례는 forge가 **7콜로 자동 축소**(createPolicy→pay→pay→advance→
+  autoCover→repay→requestLoan ⇒ loan 1.68 > cap 1.12). `invariant/onchain_invariants.md`.
+- **교차검증**(§7.3): Python J-1 vs Foundry **10/10 허용오차-0 일치**(`mc/crosscheck.json`).
+- **가스**(§8.2, `gas/gas_report.json`): autoCover 186,491 · submitClaim(auto) 409,593 ·
+  requestPolicyLoan 184,271 · adminPayMaturityRefund 89,304 · **_compound 30d/365d/3650d =
+  125k/208k/1,032k gas**(O(경과일) 루프 = D9, P4의 폐형식 교체 근거).
+- 바이트코드 keccak256 5종 → `env.json`.
 
 ## 2. Spike-0 판정 (`spike0/`)
 - **G1 (H0)**: first_autocover_ok=참, second_autocover_reverted=참, **consecutive_successes = 1**,
@@ -56,15 +68,17 @@ N = 3,000 실행(9셀 × 333 + 최고분산 셀 3), 코호트 50, 36개월.
 ## 5. RQ3 — 수리 비용 (`capital_efficiency.json`, `gas/gas_report.json`)
 | 버전 | I4 유지 최소 준비금(USDC) | 보장능력@50k(USDC, 중앙값) | autoCover 가스 | 위반 수(I2–I5) |
 |---|---|---|---|---|
-| B0 | ~12,378,158 | 85,029 | N/A (EVM 미가용) | 4 |
-| P3 | **~1,076** | 85,062 | N/A | 3 |
-| P_all | **~1,076** | 85,025 | N/A | **0** |
+| B0 | ~12,378,158 | 85,029 | 186,491 (온체인) | 4 |
+| P3 | **~1,076** | 85,062 | — | 3 |
+| P_all | **~1,076** | 85,025 | — | **0** |
 
 - **핵심**: 온체인 지급능력 게이트(P3)는 I4를 유지하는 최소 준비금을 **약 12.4M → ~1k USDC**로 낮춘다
   (게이트가 초과 지급을 선차단하므로 '지급 실패형 파산'이 상태로 전환됨). 운영 준비금 50,000에서
   보장능력(실지급 청구) 감소는 중앙값 기준 **무시 가능**(85,029 → 85,025) — 비용은 꼬리(최악 셀)의
   지급 실패율 90%→0%에 집중된다. H5(준비금 증가율 ≤20%)는 **증가가 아니라 감소**로 충족.
-- **가스는 측정하지 않음**(EVM 미가용). 날조 금지 — `gas_report.json` status=N/A, 온체인 재수행 시 보완.
+- **가스는 온체인 측정 완료**(`gas/gas_report.json`): autoCover 186,491, submitClaim(auto) 409,593,
+  _compound 30d/365d/3650d = 125k/208k/1,032k(O(경과일), P4 폐형식 교체 근거). RQ3의 비용은 가스보다
+  **준비금(자본효율)**에서 크게 나타난다. P1~P4 Solidity 패치본은 미작성이라 수리본 가스 Δ는 미측정.
 
 ## 6. 파일 목록과 해시
 - `MANIFEST.sha256` 참조. 주요: `mc/raw/run_00001.csv`..`run_03000.csv`(3,000), `mc/all_runs.csv`(3,000행),
@@ -73,9 +87,11 @@ N = 3,000 실행(9셀 × 333 + 최고분산 셀 3), 코호트 50, 36개월.
   `capital_efficiency.json`, `git_diff.patch`, `commits.txt`.
 
 ## 7. 하지 못한 것 / 확인되지 않은 것 (정직하게)
-1. **온체인 전면 미수행 (J-1)**: Foundry 미설치로 ① Solidity Spike-0, ② Foundry 불변식 fuzz(runs256/depth100),
-   ③ 온체인-시뮬레이터 교차검증(허용오차 0, §7.3), ④ 가스 측정, ⑤ 바이트코드 keccak을 수행하지 못함.
-   시뮬레이션 결과를 온체인 결과로 표기하지 않았다(모든 산출물 engine 표식). → 재수행 시 교차검증 필수.
+1. **온체인 수행 완료, 일부 축소**: Foundry 1.10.1로 ①Solidity Spike-0(4/4 PASS) ②불변식 fuzz(runs256/depth100:
+   I1 PASS·I2·I3 반례) ③교차검증(허용오차 0, 10/10) ④가스 ⑤바이트코드 keccak **완료**.
+   **남은 축소**: (a) §7.3 9셀×30실행 이벤트열 전수 재생은 미구현(결정적 경로·최소반례 상수로 대조);
+   (b) I4는 랜덤 fuzz 미포착 → 결정적 테스트로 입증; (c) 수리 P1~P4의 **Solidity 패치본 미작성**
+   (RQ3 자본효율·귀속·수리 후 가스 Δ는 Python 모델 기준). engine 표식은 전 산출물에 유지.
 2. **행동 모형 가정**: 납입/대환/상환/약관대출 uptake(3%/월)/청구/만기 타임라인은 run_mc.py에 문서화한
    가정이다. 사전 고정 파라미터(λ, s, P, 한도, 준비금, 시드 등)는 바꾸지 않았으나, 행동 가정 자체는
    온체인 교차검증으로 확정되어야 한다.

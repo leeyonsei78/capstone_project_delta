@@ -1,0 +1,69 @@
+{
+  "engine": "python-sim (J-1) vs foundry (on-chain)",
+  "tolerance": 0,
+  "n_checks": 10,
+  "all_match": true,
+  "checks": [
+    {
+      "field": "G1.consecutive_successes",
+      "python": 1,
+      "foundry": 1,
+      "match": true
+    },
+    {
+      "field": "G1.total_paid_after",
+      "python": 300000000,
+      "foundry": 300000000,
+      "match": true
+    },
+    {
+      "field": "G1.cash_paid_after",
+      "python": 200000000,
+      "foundry": 200000000,
+      "match": true
+    },
+    {
+      "field": "G1.inflation_factor",
+      "python": 1.5,
+      "foundry": 1.5,
+      "match": true
+    },
+    {
+      "field": "G1.H0_rejected",
+      "python": true,
+      "foundry": true,
+      "match": true
+    },
+    {
+      "field": "G2.claim_amount_usdc",
+      "python": 50000,
+      "foundry": 50000,
+      "match": true
+    },
+    {
+      "field": "I3.loan_P",
+      "python": 1.68,
+      "foundry": 1.68,
+      "match": true
+    },
+    {
+      "field": "I3.cash_cap_P",
+      "python": 1.12,
+      "foundry": 1.12,
+      "match": true
+    },
+    {
+      "field": "I2.books_P",
+      "python": 3,
+      "foundry": 3,
+      "match": true
+    },
+    {
+      "field": "I2.cash_P",
+      "python": 2,
+      "foundry": 2,
+      "match": true
+    }
+  ],
+  "note": "Spike-0 G1/G2 deterministic paths + I2/I3 minimal counterexample constants match across both engines (tolerance 0). Full 9-cell x30-run event-stream replay is a follow-up extension."
+}
