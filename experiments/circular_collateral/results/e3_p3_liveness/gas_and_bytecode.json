@@ -1,0 +1,20 @@
+{
+  "engine": "foundry",
+  "unit": "gas",
+  "scenario": "E3 P3 liveness boundary",
+  "gas": {
+    "A0_strict_rejection": 32408,
+    "A1_create_with_deposit": 589739,
+    "A1_normal_cash_loan": 179448,
+    "A1_auto_claim_gate_revert": 319742,
+    "A1_maturity_gate_revert": 58503
+  },
+  "runtime_bytecode_bytes": {
+    "P_atomic": 26839,
+    "P3DepositBacked": 28531
+  },
+  "runtime_bytecode_keccak256": {
+    "P_atomic": "0x193772f985e78c8bcafecd152d6942f527e6b24926d70c6a002b428c80d2b9d6",
+    "P3DepositBacked": "0x218ffa9ca2f975b49b340b66a44ecf02b34e7f41cb7431c66b546077e328fb73"
+  }
+}

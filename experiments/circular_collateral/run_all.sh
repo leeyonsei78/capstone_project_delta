@@ -18,6 +18,7 @@ done
 python3 stats.py                                         # 부트스트랩·McNemar·Holm
 python3 capital_efficiency.py                            # RQ3 자본효율
 python3 figures.py                                       # F1~F5
+python3 e3_p3_liveness.py                                # E3 P3 liveness boundary (post hoc)
 
 # ── 온체인 (Foundry 설치 시) ──────────────────────────────────────
 if command -v forge >/dev/null 2>&1; then
@@ -27,6 +28,8 @@ if command -v forge >/dev/null 2>&1; then
   forge test --match-path "test/Spike0.t.sol"            # §4 Spike-0 게이트
   forge test --match-path "test/Gas.t.sol"               # §8.2 가스
   forge test --match-contract '^(PatchedRegressionTest|FundedInterestTest|RepairGasTest|UnderwritingTest)$' # 인수·수리 회귀·가스
+  forge test --match-contract "E3P3LivenessTest"         # E3 P3-D 경계·지급능력 게이트
+  forge test --match-contract "E3GasTest"                # E3 gas·runtime bytecode
   forge test --match-path "test/Invariants.t.sol" || true # §5 (I2/I3 탐지 FAIL = 기대)
   forge test -vvvv > ../results/forge_test_full.log 2>&1 || true
   cd ../simulator

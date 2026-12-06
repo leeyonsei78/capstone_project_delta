@@ -140,11 +140,41 @@ Python과 Solidity adapter는 Hardhat EVM(solc 0.8.20)에서 6 masks × 20 field
 
 독립 Ubuntu VM에서 3,000회 E1 요약은 B0 I2=1.0, I3=0.893, I4=1.0, I5=1.0, 지급 실패율=0.899945로 기존 결과와 일치했다. Node 22.14.0으로 프로젝트 디렉터리에서 직접 실행한 Hardhat 회귀는 185 passing이었다. Foundry 통과군은 Spike-0 4건, Crosscheck30 1건, E2 2건, P1/P2 회귀 3건, 이자 5건, underwriting 1건, gas 1건이다. I1 통과와 I2/I3/I4 의도적 탐지 실패는 일반 회귀 실패가 아니라 결함 탐지 증거로 별도 보존했다.
 
+### 5.6 E3 — P3 안전성·사용가능성 경계와 현금담보 대안
+
+E3는 E1/P3의 사전등록 결과를 변경하지 않는 사후 보강 실험이다. 현재 strict P3(A0)는
+초기 인정 현금 보험료가 0일 때 발행을 거절하므로, 안전성만으로는 liveness를 주장할 수
+없다. 이에 실제 USDC 예치가 있는 테스트 전용 대안 P3-D(A1)를 별도 구현했다. 보장한도
+250,000 USDC의 최소 예치액은 `ceil(coverage/100) = 2,500 USDC`다.
+
+| 통제 | 표본/실행 | 결과 |
+|---|---:|---|
+| A0 strict P3, 무현금 발행 | 150,000건 | 150,000 거절, 0 발급 |
+| A1 P3-D, 0 또는 최소액 미만 | 각 150,000건 | 0 및 2499.999999 USDC 모두 100% 거절 |
+| A1 P3-D, 정확한 최소액 | 150,000건 | 100% 허용 |
+| A1 P3-D, 최소액 초과 | 150,000건 | 100% 허용 |
+
+Python 경계 표본 전체는 `e3_p3_liveness/summary.json` 및 원자료
+`e3_p3_liveness/applications.csv`에 있다(`engine: python-sim`). 실제 Solidity에서는
+Foundry 6개 통제와 Hardhat EVM 7개 통제가 모두 통과했다. 정확한 경계에서 contract
+balance와 `cashPremiums`가 2,500 USDC로 일치했고, 정상 현금담보 약관대출(최대
+1,400 USDC, 1,000 USDC 인출)은 허용됐다. 반면 준비금이 부족한 자동청구, Oracle 승인
+지급, 승인된 미지급 청구를 침해하는 만기환급은 `Reserve gate`로 차단됐다. Hardhat
+원자료는 `e3_p3_liveness/hardhat_boundary.json`, Foundry 원자료는
+`e3_p3_liveness/gas_and_bytecode.json`이다.
+
+E3 호출 gas는 strict P3 무현금 거절 32,408, P3-D 발행+예치 589,739, 정상 현금대출
+179,448, 자동청구 gate revert 319,742, 만기환급 gate revert 58,503이었다.
+배포된 runtime bytecode는 P_atomic 26,839바이트, P3-D 28,531바이트로 측정되어
+24,576바이트 한도를 넘는다. 따라서 P3-D는 안전성·사용가능성 경계를 보여주는 실험
+대안이지, 즉시 배포 가능한 production 계약이라는 주장이 아니다.
+
 ## 6. 파일 목록과 해시
 - `MANIFEST.sha256` 참조. 주요: `mc/raw/run_00001.csv`..`run_03000.csv`(3,000), `mc/all_runs.csv`(3,000행),
   `mc/checkpoints.csv`(9,000행=3,000×{12,24,36}), `mc/variants/{P1..P_all}/all_runs.csv`,
   `stats/*.json`, `spike0/*`, `invariant/minimal_sequences.md`, `figures/F1..F5.png`,
   `capital_efficiency.json`, `mc/crosscheck30_*.json`, `e2_7plus3_*.csv/json`,
+  `e3_p3_liveness/{applications.csv,summary.json,python_e3.log,foundry_e3.log,foundry_e3_gas.log,hardhat_e3.log,hardhat_boundary.json,gas_and_bytecode.json}`,
   `e2_sensitivity_summary.json`, `git_diff.patch`, `commits.txt`.
 - 독립 재현 원문·스냅샷·해시: `reproduction_ubuntu/ubuntu_reproduction.log`,
   `reproduction_ubuntu/evidence/`, `reproduction_ubuntu/SHA256SUMS.txt`.
@@ -154,8 +184,12 @@ Python과 Solidity adapter는 Hardhat EVM(solc 0.8.20)에서 6 masks × 20 field
 2. **행동 모형 가정**: 납입/대환/상환/약관대출 uptake(3%/월)/청구/만기 타임라인은 run_mc.py에 문서화한
    가정이다. 사전 고정 파라미터(λ, s, P, 한도, 준비금, 시드 등)는 바꾸지 않았으나, 행동 가정 자체는
    온체인 교차검증으로 확정되어야 한다.
-3. **I5 모델 범위**: 펀드 분리는 faucet 의존·공유잔액의 구조적 위반으로 모델링했고 결정적이다. riskLinked
+ 3. **E3 온체인 범위**: A0/A1 경계와 고정 lifecycle 통제는 Foundry·Hardhat에서 실행했지만,
+    E1 3,000개 확률적 이벤트열 전체를 Solidity로 재생한 것은 아니다. A1은 E1 P3를
+    소급 변경하지 않는 테스트 전용 deposit-backed 대안이며, P3-D의 production 배포
+    적합성은 검증하지 않았다.
+ 4. **I5 모델 범위**: 펀드 분리는 faucet 의존·공유잔액의 구조적 위반으로 모델링했고 결정적이다. riskLinked
    풀 손실(drawForClaim) 전파·조기해지 페널티 상호작용은 단순화했다.
-4. **만기 분산(12/24/36)**: 01이 정확한 만기일을 명시하지 않아 체크포인트에 맞춰 분산 배정한 선택(QUESTIONS.md).
-5. **재보험**: 범위 밖(01 §1.5). ceding 5%는 고정 유출로만 계상(I1에 X로 반영), 회수·대사 지표는 만들지 않음.
-6. **독립 실행환경 편차**: clean clone의 `run_all.sh`는 CRLF 때문에 직접 실행되지 않아 원본을 변경하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 harness package manifest가 커밋에 없어 OpenZeppelin 설치용 manifest를 VM에만 생성했다. 독립 재현은 환경 의존성 검증이며, 새 사전등록 실험이나 3,000 trajectory 온체인 재생을 의미하지 않는다.
+ 5. **만기 분산(12/24/36)**: 01이 정확한 만기일을 명시하지 않아 체크포인트에 맞춰 분산 배정한 선택(QUESTIONS.md).
+ 6. **재보험**: 범위 밖(01 §1.5). ceding 5%는 고정 유출로만 계상(I1에 X로 반영), 회수·대사 지표는 만들지 않음.
+ 7. **독립 실행환경 편차**: clean clone의 `run_all.sh`는 CRLF 때문에 직접 실행되지 않아 원본을 변경하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 harness package manifest가 커밋에 없어 OpenZeppelin 설치용 manifest를 VM에만 생성했다. 독립 재현은 환경 의존성 검증이며, 새 사전등록 실험이나 3,000 trajectory 온체인 재생을 의미하지 않는다.

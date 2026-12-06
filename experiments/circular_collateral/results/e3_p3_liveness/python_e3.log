@@ -1,0 +1,59 @@
+﻿{
+  "engine": "python-sim (E3 P3 liveness boundary)",
+  "status": "post hoc E3; E1 and E2 unchanged",
+  "master_seed": 20261129,
+  "allocation": {
+    "runs": 3000,
+    "cohort": 50,
+    "cells": 9,
+    "applications_per_arm": 150000
+  },
+  "design": {
+    "coverage_limit_usdc": 250000.0,
+    "required_deposit_usdc": 2500.0,
+    "deposit_cases": {
+      "zero": 0.0,
+      "below": 2499.999999,
+      "exact": 2500.0,
+      "above": 2500.000001
+    },
+    "arms": [
+      "A0_strict_P3",
+      "A1_P3D"
+    ]
+  },
+  "counts": {
+    "A0_strict_P3:zero": {
+      "applications": 150000,
+      "accepted": 0,
+      "rejected": 150000
+    },
+    "A1_P3D:zero": {
+      "applications": 150000,
+      "accepted": 0,
+      "rejected": 150000
+    },
+    "A1_P3D:below": {
+      "applications": 150000,
+      "accepted": 0,
+      "rejected": 150000
+    },
+    "A1_P3D:exact": {
+      "applications": 150000,
+      "accepted": 150000,
+      "rejected": 0
+    },
+    "A1_P3D:above": {
+      "applications": 150000,
+      "accepted": 150000,
+      "rejected": 0
+    }
+  },
+  "assertions": {
+    "a0_all_rejected": true,
+    "a1_below_all_rejected": true,
+    "a1_exact_and_above_all_accepted": true,
+    "all_controls_pass": true
+  },
+  "raw_file": "e3_p3_liveness\\applications.csv"
+}

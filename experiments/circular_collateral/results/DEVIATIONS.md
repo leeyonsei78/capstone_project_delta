@@ -95,3 +95,12 @@
 - Foundry 통과군은 Spike-0 4건, Crosscheck30 1건, E2 2건, P1/P2 회귀 3건, 이자 5건, underwriting 1건, gas 1건이다. I1 통과와 I2/I3/I4 의도적 탐지 실패는 별도 로그로 보존했으며 일반 회귀 테스트 실패로 집계하지 않았다.
 - `run_all.sh`는 clean clone에서 CRLF 때문에 직접 실행 시 `pipefail` 오류가 났다. 원본을 수정하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 clean commit에 `harness/package.json`이 없어 OpenZeppelin 설치용 package manifest를 VM에만 임시 생성했다. 두 실행환경 편차 모두 원문 로그와 함께 공개한다.
 - Foundry 30-run 프로브에서 `policyLoans` getter의 첫 반환값(`policyId`)을 대출금으로 읽던 테스트 하네스 destructuring 오류를 발견해 `Crosscheck30.t.sol`만 수정했다. 원본 `blockchain-dental` Solidity는 변경하지 않았고, 수정 후 Foundry·Python 비교를 허용오차 0으로 재실행했다.
+
+## D-2026-12-06-04 — E3 P3 안전성·사용가능성 경계 실험
+
+- E3 계획은 커밋 `8ef3968`로 먼저 고정·push한 뒤 구현했다. E1의 파라미터·시드·불변식과 E2 `7+3` 결과는 변경하지 않았다.
+- 현재 strict P3(A0)의 초기 현금 0 발행 봉쇄를 숨기지 않고, 실제 USDC 예치를 요구하는 테스트 전용 P3-D(A1)를 별도 비교군으로 추가했다. A1은 E1 P3의 소급 수정이나 production 배포 판정이 아니다.
+- Python은 동결된 E1 배분의 3,000 실행×50 청약을 A0 1개와 A1 4개 예치 경계에 적용했다. 원자료는 `results/e3_p3_liveness/`에 별도 보존하며 기존 `mc/` 파일을 덮어쓰지 않았다.
+- 초기 Solidity 점검에서 `oracleVerifyAndProcess`가 P3 지급능력 gate를 우회할 수 있음을 발견했다. patched base에 자동청구·Oracle 지급·수동 지급·만기환급의 공통 solvency gate를 반영하고, 이를 Foundry/Hardhat의 `Reserve gate` 통제로 검증했다. 원본 `blockchain-dental/`은 수정하지 않았다.
+- Foundry E3 경계·lifecycle 6건과 Hardhat EVM 고정 통제 7건은 모두 통과했다. E1의 3,000개 확률적 이벤트열 전체를 Solidity로 재생한 것은 아니므로 E3 온체인 결과는 경계·lifecycle 검증으로 한정한다.
+- E3 gas/bytecode는 같은 solc 0.8.20, viaIR, optimizer runs=1, Paris 조건에서 별도 측정했다. P3-D runtime 28,531바이트가 EVM 24,576바이트 제한을 초과하므로 즉시 배포 가능성은 주장하지 않는다.

@@ -279,6 +279,28 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
     function _onApproval(uint256 amount, bool approved) internal virtual;
     function _onCashLoan(uint256 policyId) internal virtual;
     function _underwritingLimitMet(uint256 coverageLimit) internal view virtual returns (bool);
+    function _depositAdmissionEnabled() internal view virtual returns (bool) {
+        return false;
+    }
+    bool internal _depositAdmissionContext;
+    function _solvencyGateEnabled() internal view virtual returns (bool) {
+        return false;
+    }
+    function _p3OutstandingObligations() internal view virtual returns (uint256) {
+        return 0;
+    }
+    function _p3OutstandingObligationsExcludingMaturity(uint256) internal view virtual returns (uint256) {
+        return _p3OutstandingObligations();
+    }
+
+    function _requireSolvency(uint256 amount, uint256 existingObligations) internal view {
+        if (_solvencyGateEnabled()) {
+            require(
+                stablecoin.balanceOf(address(this)) >= amount + existingObligations,
+                "Reserve gate"
+            );
+        }
+    }
 
     modifier onlyOracle() {
         require(oracleAddress != address(0), "Oracle not configured");
@@ -354,6 +376,7 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
         claim.processedAt = block.timestamp;
 
         if (approved) {
+            _requireSolvency(claim.amount, _p3OutstandingObligations());
             _accrueClaim(policies[claim.policyId], claim.amount);
             _requireBalance(claim.amount);
             claim.status = ClaimStatus.Paid;
@@ -417,6 +440,10 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
         uint256 maturityRefundRate,
         bool    flexiblePayment
     ) internal returns (uint256) {
+        require(
+            !_depositAdmissionEnabled() || _depositAdmissionContext,
+            "Admission deposit required"
+        );
         require(_underwritingLimitMet(coverageLimit), "Cash premium underwriting limit");
         uint256 policyId = nextPolicyId++;
 
@@ -1011,6 +1038,7 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
      * @dev 소액 청구 자동 승인+지급 (submitClaim 공용)
      */
     function _autoPayClaim(Claim storage claim, Policy storage policy) internal {
+        _requireSolvency(claim.amount, _p3OutstandingObligations());
         _accrueClaim(policy, claim.amount);
         _requireBalance(claim.amount);
         claim.status      = ClaimStatus.Paid;
@@ -1119,6 +1147,7 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
         require(claim.status == ClaimStatus.Approved,  "Claim not approved");
 
         _accrueClaim(policies[claim.policyId], claim.amount);
+        _requireSolvency(0, _p3OutstandingObligations());
         _requireBalance(claim.amount);
 
         _onApproval(claim.amount, false);
@@ -1181,6 +1210,10 @@ abstract contract DentalInsuranceAccountingBase is Ownable, ReentrancyGuard {
             emit PolicyLoanRepaid(policyId, policy.patient, principal, interest, block.timestamp);
         }
 
+        _requireSolvency(
+            refundAmount,
+            _p3OutstandingObligationsExcludingMaturity(policyId)
+        );
         _requireBalance(refundAmount);
 
         policy.maturityPaid = true;

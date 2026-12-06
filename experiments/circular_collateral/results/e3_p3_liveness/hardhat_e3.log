@@ -1,0 +1,89 @@
+﻿{
+  "engine": "hardhat-evm (solc 0.8.20)",
+  "tolerance": 0,
+  "scenario": "E3 P3 liveness boundary",
+  "coverage_units": "250000000000",
+  "required_deposit_units": "2500000000",
+  "rows": [
+    {
+      "arm": "A0_strict_P3",
+      "deposit_case": "zero",
+      "deposit_units": "0",
+      "accepted": false,
+      "rejection": "VM Exception while processing transaction: reverted with reason string 'Cash premium underwriting limit'",
+      "issued_policies": "0",
+      "contract_balance_units": "0"
+    },
+    {
+      "arm": "A1_P3D",
+      "deposit_case": "zero",
+      "deposit_units": "0",
+      "accepted": false,
+      "rejection": "VM Exception while processing transaction: reverted with reason string 'Insufficient admission cash'",
+      "issued_policies": "0",
+      "contract_balance_units": "0",
+      "cash_premiums_units": "0",
+      "inherited_unbacked_rejected": null
+    },
+    {
+      "arm": "A1_P3D",
+      "deposit_case": "below",
+      "deposit_units": "2499999999",
+      "accepted": false,
+      "rejection": "VM Exception while processing transaction: reverted with reason string 'Insufficient admission cash'",
+      "issued_policies": "0",
+      "contract_balance_units": "0",
+      "cash_premiums_units": "0",
+      "inherited_unbacked_rejected": null
+    },
+    {
+      "arm": "A1_P3D",
+      "deposit_case": "exact",
+      "deposit_units": "2500000000",
+      "accepted": true,
+      "rejection": "",
+      "issued_policies": "1",
+      "contract_balance_units": "2500000000",
+      "cash_premiums_units": "2500000000",
+      "inherited_unbacked_rejected": true
+    },
+    {
+      "arm": "A1_P3D",
+      "deposit_case": "above",
+      "deposit_units": "2500000001",
+      "accepted": true,
+      "rejection": "",
+      "issued_policies": "1",
+      "contract_balance_units": "2500000001",
+      "cash_premiums_units": "2500000001",
+      "inherited_unbacked_rejected": null
+    },
+    {
+      "arm": "A1_P3D",
+      "scenario": "normal_cash_loan",
+      "admission_deposit_units": "2500000000",
+      "max_loan_units": "1400000000",
+      "loan_units": "1000000000",
+      "claim_gate_rejected": true,
+      "claim_gate_rejection": "VM Exception while processing transaction: reverted with reason string 'Reserve gate'"
+    },
+    {
+      "arm": "A1_P3D",
+      "scenario": "maturity_against_approved_debt",
+      "admission_deposit_units": "50000000000",
+      "approved_unpaid_units": "50000000000",
+      "maturity_gate_rejected": true,
+      "maturity_gate_rejection": "VM Exception while processing transaction: reverted with reason string 'Reserve gate'"
+    }
+  ],
+  "assertions": {
+    "a0_zero_rejected": true,
+    "a1_below_rejected": true,
+    "a1_exact_accepted": true,
+    "a1_above_accepted": true,
+    "a1_inherited_unbacked_rejected": true,
+    "normal_cash_loan_claim_gate": true,
+    "maturity_gate_against_approved_debt": true,
+    "all_controls_pass": true
+  }
+}
