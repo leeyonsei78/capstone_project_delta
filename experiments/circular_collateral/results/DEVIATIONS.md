@@ -73,3 +73,11 @@
 - Python J-1과 Solidity 0.8.20 계약을 동일한 8개 이벤트열로 재생했다. 이벤트열은 `create → pay → pay → autoCover 또는 pay → repay → requestLoan(조건부) → repay(조건부) → submitClaim`이다. 비교 필드는 계약 잔액, 장부 보험료, 지급 청구, 누적납입, 누적청구, 증권 활성상태, 대출 활성상태, 대출금이다.
 - Hardhat 로컬 EVM 실행 결과는 30/30 실행에서 8/8 필드가 정수 허용오차 0으로 일치했다. 원자료는 `mc/crosscheck30_python.json`과 `mc/crosscheck30_hardhat.json`이다. Python 비교 명령은 `python simulator/crosscheck30.py --compare`다.
 - 같은 이벤트열의 Foundry 소스는 `harness/test/Crosscheck30.t.sol`에 추가했다. 이 Windows 세션에서 Foundry 1.10.1은 SVM 홈 탐색 오류로 새 테스트 컴파일을 시작하지 못해, 보강 결과의 온체인 엔진 표기는 Hardhat으로 고정했다. 이 프로브는 3,000회 Monte Carlo의 확률적 이벤트열 전체 재생이 아니라 동일 상태전이를 확인하는 결정적 검증이다.
+
+## D-2026-12-06-01 — E2 `7+3` 영업 사례 추가
+
+- E2는 E1의 사전등록 파라미터·시드·원자료를 변경하지 않는 별도 시나리오다. 단위는 KRW 정수 원이며, 월 보험료 1,003,420원, 직접납입 84개월, 대환 36개월, 연 3.75% 단리로 고정했다. E1의 USDC·36개월 Monte Carlo와 결과를 합산하지 않았다.
+- E2의 영업 산술은 36개월 대환분을 하나의 aggregate receivable로 취급한다. 이는 E1 원본 Solidity의 `policyLoans`가 증권당 활성 대출 1건만 보유하고 월별 대환분의 동시 누적을 표현하지 못하기 때문이다. 따라서 E2의 별도 `E2SevenPlusThree`는 원본 컨트랙트 수정이 아닌 시나리오 ledger adapter이며, E1의 온체인 결과를 대체하지 않는다.
+- P3는 발행 시점 인수 게이트이므로, 무현금 신규 발행 경로는 P3/P_all에서 거절했다. 정상 약관대출의 오탐 검사는 이미 발행되어 84개월 현금 납입을 완료한 통제 증권에서 별도로 수행했다. 이 통제는 사후 대출이 P3 인수 게이트의 재평가 대상이라는 주장을 하지 않는다.
+- Python과 Solidity adapter의 E2 비교는 `e2_7plus3_crosscheck.json`에 Hardhat EVM(solc 0.8.20)으로 기록했다(6 masks × 20 fields, tolerance 0). 기존 D-2026-12-04-02와 같은 이유로 이 E2 교차검증의 EVM 엔진 표기는 Hardhat이며, Foundry는 별도 회귀 테스트로만 실행한다.
+- E2는 재보험 회수·대사 지표를 만들지 않았다. E1에서 기록한 재보험 범위 제외와 I5/P4의 실체화·수익원 조건은 그대로 Limitations에 반영한다.

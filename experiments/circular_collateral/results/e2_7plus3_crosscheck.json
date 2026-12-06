@@ -1,0 +1,8 @@
+{
+  "engine": "python-sim (E2 scenario adapter) vs hardhat-evm (solc 0.8.20)",
+  "tolerance": 0,
+  "masks": 6,
+  "fields_compared": 20,
+  "all_match": true,
+  "mismatches": []
+}
