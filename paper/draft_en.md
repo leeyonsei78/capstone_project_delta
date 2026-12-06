@@ -4,7 +4,7 @@
 
 ## Abstract
 
-On-chain insurance can appear solvent while its accounting state records obligations or revenue that are not supported by token flows. We study this failure mode in a Solidity dental-insurance prototype using five executable invariants: cash conservation, revenue authenticity, non-circular collateral, solvency headroom, and fund separation. E1 replays 3,000 seeded Python simulations of 50 policies over 36 months and supplements them with Foundry tests and a deterministic Hardhat-EVM probe. In the B0 baseline, the revenue-authenticity invariant fails in every run, the non-circular-collateral invariant fails in 89.3% of runs, and the solvency and fund-separation invariants each fail in 100% of runs. The median first failures are month 3 for revenue authenticity, month 9 for collateral, month 1 for solvency, and month 2 for fund separation. We then add E2, a separate Korean-won case corresponding to 84 months of direct payments followed by 36 months of premium financing at KRW 1,003,420 per month. The premium principal financed in the second phase is KRW 36,123,120, which is 42.857143% of the direct-payment total. In E2, B0 books KRW 120,410,400 although only KRW 84,287,280 entered as premiums and inflates the collateral-derived loan headroom by KRW 20,228,948. P1+P2 restores cash-only revenue and collateral accounting; P3 rejects the unbacked new-issuance path. E3 then separates strict-P3 safety from liveness: all 150,000 zero-cash applications are rejected, while a test-only deposit-backed variant accepts the exact 2,500-USDC boundary and blocks under-reserved claims and refunds in Foundry and Hardhat controls. A separate post-underwriting control shows that the repaired variants accept a cash-funded policy loan in all 5/5 tested masks. The E2 Python ledger and Solidity adapter match at zero tolerance for the reported deterministic fields. These results support invariant-first accounting interfaces, while the study remains limited by a single prototype, synthetic behavior, separate aggregate and deposit-backed test adapters, excluded reinsurance reconciliation, and incomplete on-chain replay of stochastic trajectories.
+On-chain insurance can appear solvent while its accounting state records obligations or revenue that are not supported by token flows. We study this failure mode in a Solidity dental-insurance prototype using five executable invariants: cash conservation, revenue authenticity, non-circular collateral, solvency headroom, and fund separation. E1 replays 3,000 seeded Python simulations of 50 policies over 36 months and supplements them with Foundry tests and a deterministic Hardhat-EVM probe. In the B0 baseline, the revenue-authenticity invariant fails in every run, the non-circular-collateral invariant fails in 89.3% of runs, and the solvency and fund-separation invariants each fail in 100% of runs. The median first failures are month 3 for revenue authenticity, month 9 for collateral, month 1 for solvency, and month 2 for fund separation. We then add E2, a separate Korean-won case corresponding to 84 months of direct payments followed by 36 months of premium financing at KRW 1,003,420 per month. The premium principal financed in the second phase is KRW 36,123,120, which is 42.857143% of the direct-payment total. In E2, B0 books KRW 120,410,400 although only KRW 84,287,280 entered as premiums and inflates the collateral-derived loan headroom by KRW 20,228,948. P1+P2 restores cash-only revenue and collateral accounting; P3 rejects the unbacked new-issuance path. E3 then separates strict-P3 safety from liveness: all 150,000 zero-cash applications are rejected, while a test-only deposit-backed variant accepts the exact 2,500-USDC boundary and blocks under-reserved claims and refunds in Foundry and Hardhat controls. E4 ports contract-specific cash, payout, state, and share invariants to two independent original contracts, ParametricInsurance and ReinsurancePool; all six property sets and five deterministic boundaries pass. A separate post-underwriting control shows that the repaired variants accept a cash-funded policy loan in all 5/5 tested masks. The E2 Python ledger and Solidity adapter match at zero tolerance for the reported deterministic fields. These results support invariant-first accounting interfaces, while the study remains limited by synthetic behavior, separate aggregate and deposit-backed test adapters, excluded reinsurance reconciliation, and incomplete on-chain replay of stochastic trajectories.
 
 As a post hoc robustness supplement, a 108-cell grid over direct-payment duration, financed duration, and simple-interest rate preserves the monotonic B0 inflation pattern, the P2 50% boundary, and the normal-loan acceptance boundary.
 
@@ -22,6 +22,7 @@ The paper makes three contributions:
 2. It evaluates targeted repairs: P1 separates cash and financed ledgers, P2 derives collateral from cash premiums and caps financed accumulation, P3 introduces underwriting and settlement gates, and P4 separates funded interest from faucet issuance.
 3. It adds E2, a concrete 7+3 sales-plan scenario. E2 isolates the business arithmetic in Korean won, compares the B0 ledger with P1--P3, and tests that a normal cash-funded policy loan is not rejected merely because premium financing is treated conservatively.
 4. It adds E3 as a boundary study of P3 safety versus liveness, with an explicitly labeled deposit-backed alternative and paired Foundry/Hardhat lifecycle controls.
+5. It tests portability by applying contract-specific accounting adapters to two independent, unmodified insurance/risk-sharing contracts rather than treating DentalInsurance as the only validation target.
 
 The contribution is deliberately narrower than a full actuarial or regulatory validation. The results show what the prototype records and what the invariants detect; they do not establish the profitability, legality, suitability, or consumer value of a particular insurance sales plan.
 
@@ -106,6 +107,17 @@ below-boundary, exact-boundary, and above-boundary deposits, a normal cash-backe
 and reserve-gated claims/refunds. No claim is made that this is a full on-chain replay of
 the 3,000 stochastic trajectories.
 
+### 4.5 E4
+
+E4 is a post hoc generalization supplement. It targets the unmodified
+`ParametricInsurance.sol` and `ReinsurancePool.sol` contracts with separate Handler
+ghost ledgers. ParametricInsurance is tested for cash conservation, fixed-payout
+conservation, terminal state transitions, and payout solvency. ReinsurancePool is
+tested for asset conservation, share conservation, withdrawal limits, and loss
+propagation after claim draws. Both use Foundry invariant runs=256 and depth=100,
+plus deterministic boundary tests. The result is portability evidence, not a universal
+smart-contract safety proof.
+
 ## 5. E1 results
 
 ### 5.1 Baseline failure rates
@@ -140,6 +152,22 @@ solvency gate. Foundry passes 6/6 E3 tests and Hardhat passes 7/7 registered ass
 [N69--N70]. The P3-D admission call consumes 589,739 gas, and the deployed P3-D runtime is
 28,531 bytes, above the 24,576-byte EVM limit [N71--N72]. This makes P3-D an empirical
 safety--liveness alternative, not a deployment-ready contract.
+
+### 5.4 E4: cross-contract portability
+
+E4 applied the same invariant-first method to two independent original contracts.
+ParametricInsurance passed PI-1--PI-3 and ReinsurancePool passed RP-1--RP-3 under
+25,600 Handler calls per contract [N73--N74]. Five deterministic boundaries also
+passed: exact parametric trigger, below-trigger persistence, expiry without payout,
+atomic insufficient-balance rejection, and share/asset boundary behavior [N75].
+ParametricInsurance purchase and trigger calls used 270,778 and 152,797 gas,
+respectively. Its runtime bytecode was 6,747 bytes; ReinsurancePool was 3,363 bytes
+[N76--N79].
+
+The result supports a narrow generalization: the method can be reused when the
+researcher explicitly defines contract-specific token-flow and state adapters. It
+does not establish that either contract is safe under production oracle behavior,
+real insurance data, or arbitrary ERC-20 implementations.
 
 ## 6. E2 results: the 7+3 case
 
@@ -181,6 +209,10 @@ Third, underwriting and settlement are different gates. Strict P3 rejects the ze
 
 Fourth, a solvency invariant must be enforced at the time an obligation is created, not discovered only after the balance is exhausted. The E1 I4 counterexample demonstrates the operational consequence: a valid first claim can consume almost all reserve while leaving the next approved obligation unpaid.
 
+Fifth, portability requires explicit adapters. E4 shows that the invariant-first workflow
+transfers to parametric payout and share-based risk-pool contracts only after their state
+transitions and token-flow semantics are separately declared.
+
 These rules generalize as accounting-interface requirements, not as a claim that one particular insurance product is universally unsafe. Any application that derives credit capacity from cumulative contractual payments should separately identify cash received, receivables, collateral eligibility, and unpaid liabilities.
 
 ## 8. Limitations and deviations
@@ -196,6 +228,10 @@ The fourth limitation is supplementary-experiment status. The 108-cell sensitivi
 The fifth limitation is EVM coverage. The E2 cross-check uses Hardhat EVM with solc 0.8.20 because the archived cross-check policy records Hardhat as the replacement engine for this Windows session. Foundry runs the E2 regression tests separately, but the E2 JSON cross-check is not a 3,000-trajectory on-chain replay. The E1 selected probe has the same limitation.
 
 The sixth limitation is E3 scope. P3-D is a separately labeled test-only deposit-backed design, not the preregistered P3 and not a production deployment claim. Its boundary and fixed lifecycle controls were run on-chain, but the 3,000 stochastic trajectories were not replayed in Solidity; its runtime bytecode also exceeds the EVM contract-size limit.
+
+The seventh limitation is E4 generalization scope. The two independent contracts use the
+same MockUSDC and synthetic Foundry Handlers. No external oracle implementation, real
+insurance claims dataset, or alternative ERC-20 behavior was evaluated.
 
 The independent VM reproduction improves evidence about environment dependence but does not remove two operational caveats: the archived `run_all.sh` required execution-time CRLF normalization, and the clean commit needed a VM-only dependency manifest because the harness package manifest was not versioned. Neither workaround changed the source contract or preregistered parameters.
 
@@ -237,6 +273,13 @@ forge test --match-contract E3P3LivenessTest
 forge test --match-contract E3GasTest
 $env:HARDHAT_CONFIG=(Resolve-Path .\hardhat.crosscheck.config.cjs).Path
 node e3_p3_liveness_hardhat.cjs
+```
+
+Run the E4 cross-contract validation:
+
+```text
+cd experiments/circular_collateral/harness
+forge test --match-contract '^(E4ParametricInvariantTest|E4ReinsuranceInvariantTest|E4DeterministicBoundaryTest)$'
 ```
 
 The independent Ubuntu transcript, result snapshots, and final SHA-256 list are in:

@@ -1,0 +1,13 @@
+{
+  "engine": "foundry",
+  "forge_version": "1.10.1",
+  "solc_version": "0.8.20",
+  "via_ir": true,
+  "optimizer_runs": 1,
+  "evm_version": "paris",
+  "invariant_runs": 256,
+  "invariant_depth": 100,
+  "master_seed": 20261129,
+  "source_scope": "blockchain-dental/contracts/ParametricInsurance.sol; blockchain-dental/contracts/ReinsurancePool.sol",
+  "source_modified": false
+}

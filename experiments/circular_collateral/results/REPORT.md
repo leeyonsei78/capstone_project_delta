@@ -169,12 +169,38 @@ E3 호출 gas는 strict P3 무현금 거절 32,408, P3-D 발행+예치 589,739, 
 24,576바이트 한도를 넘는다. 따라서 P3-D는 안전성·사용가능성 경계를 보여주는 실험
 대안이지, 즉시 배포 가능한 production 계약이라는 주장이 아니다.
 
+### 5.7 E4 — 독립 계약 일반화 검증
+
+E4는 원본 계약을 수정하지 않고 `ParametricInsurance.sol`과
+`ReinsurancePool.sol`에 계약별 ghost ledger를 적용했다. 두 계약 모두
+Foundry invariant runs=256, depth=100에서 각각 25,600회의 Handler 호출을
+재생했으며, 현금·지급·상태/지분 보존 불변식이 모두 통과했다. Handler 호출
+revert는 0건이었다.
+
+| 계약 | 검증한 불변식 | 결과 |
+|---|---|---|
+| ParametricInsurance | PI-1 현금, PI-2 지급, PI-3 상태·지급능력 | 3/3 통과 |
+| ReinsurancePool | RP-1 자산, RP-2 지분, RP-3 인출·자산 한도 | 3/3 통과 |
+| 결정적 경계 | trigger, expiry, 부족 잔액 원자성, partial/full withdrawal, draw | 5/5 통과 |
+
+ParametricInsurance는 trigger 직전, 정확한 trigger, 만료 후, 지급재원 부족을
+검증했고, 재원 부족 revert 후 coverage가 Active로 보존됨을 확인했다.
+ReinsurancePool은 부분 인출·추가 예치·청구 draw·전량 인출 후 자산과 지분이
+0이 되는 경계를 확인했다. `deterministic.json`의 gas는 구매 270,778,
+trigger 지급 152,797이며 runtime bytecode는 ParametricInsurance 6,747바이트,
+ReinsurancePool 3,363바이트였다.
+
+이는 두 계약이 안전하다는 보편적 증명이 아니다. 다만 DentalInsurance의 특정
+필드에 종속되지 않고, 토큰 흐름과 상태 의미를 계약별 adapter로 명시하면
+동일한 불변식 검증 절차를 독립 상태기계에 이식할 수 있음을 보여준다.
+
 ## 6. 파일 목록과 해시
 - `MANIFEST.sha256` 참조. 주요: `mc/raw/run_00001.csv`..`run_03000.csv`(3,000), `mc/all_runs.csv`(3,000행),
   `mc/checkpoints.csv`(9,000행=3,000×{12,24,36}), `mc/variants/{P1..P_all}/all_runs.csv`,
   `stats/*.json`, `spike0/*`, `invariant/minimal_sequences.md`, `figures/F1..F5.png`,
   `capital_efficiency.json`, `mc/crosscheck30_*.json`, `e2_7plus3_*.csv/json`,
   `e3_p3_liveness/{applications.csv,summary.json,python_e3.log,foundry_e3.log,foundry_e3_gas.log,hardhat_e3.log,hardhat_boundary.json,gas_and_bytecode.json}`,
+  `e4_cross_contract/{environment.json,foundry_e4.log,deterministic.json}`,
   `e2_sensitivity_summary.json`, `git_diff.patch`, `commits.txt`.
 - 독립 재현 원문·스냅샷·해시: `reproduction_ubuntu/ubuntu_reproduction.log`,
   `reproduction_ubuntu/evidence/`, `reproduction_ubuntu/SHA256SUMS.txt`.
@@ -188,8 +214,11 @@ E3 호출 gas는 strict P3 무현금 거절 32,408, P3-D 발행+예치 589,739, 
     E1 3,000개 확률적 이벤트열 전체를 Solidity로 재생한 것은 아니다. A1은 E1 P3를
     소급 변경하지 않는 테스트 전용 deposit-backed 대안이며, P3-D의 production 배포
     적합성은 검증하지 않았다.
- 4. **I5 모델 범위**: 펀드 분리는 faucet 의존·공유잔액의 구조적 위반으로 모델링했고 결정적이다. riskLinked
-   풀 손실(drawForClaim) 전파·조기해지 페널티 상호작용은 단순화했다.
- 5. **만기 분산(12/24/36)**: 01이 정확한 만기일을 명시하지 않아 체크포인트에 맞춰 분산 배정한 선택(QUESTIONS.md).
- 6. **재보험**: 범위 밖(01 §1.5). ceding 5%는 고정 유출로만 계상(I1에 X로 반영), 회수·대사 지표는 만들지 않음.
- 7. **독립 실행환경 편차**: clean clone의 `run_all.sh`는 CRLF 때문에 직접 실행되지 않아 원본을 변경하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 harness package manifest가 커밋에 없어 OpenZeppelin 설치용 manifest를 VM에만 생성했다. 독립 재현은 환경 의존성 검증이며, 새 사전등록 실험이나 3,000 trajectory 온체인 재생을 의미하지 않는다.
+ 4. **E4 일반화 범위**: 독립 두 계약에서 불변식 portability를 검증했지만, 두 계약 모두
+    동일 MockUSDC와 합성 Handler를 사용했다. 실제 외부 oracle·보험 데이터·다른
+    token implementation까지 일반화한 결과는 아니다.
+ 5. **I5 모델 범위**: 펀드 분리는 faucet 의존·공유잔액의 구조적 위반으로 모델링했고 결정적이다. riskLinked
+    풀 손실(drawForClaim) 전파·조기해지 페널티 상호작용은 단순화했다.
+ 6. **만기 분산(12/24/36)**: 01이 정확한 만기일을 명시하지 않아 체크포인트에 맞춰 분산 배정한 선택(QUESTIONS.md).
+ 7. **재보험**: 범위 밖(01 §1.5). ceding 5%는 고정 유출로만 계상(I1에 X로 반영), 회수·대사 지표는 만들지 않음.
+ 8. **독립 실행환경 편차**: clean clone의 `run_all.sh`는 CRLF 때문에 직접 실행되지 않아 원본을 변경하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 harness package manifest가 커밋에 없어 OpenZeppelin 설치용 manifest를 VM에만 생성했다. 독립 재현은 환경 의존성 검증이며, 새 사전등록 실험이나 3,000 trajectory 온체인 재생을 의미하지 않는다.

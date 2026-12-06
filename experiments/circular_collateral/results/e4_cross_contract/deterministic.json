@@ -1,0 +1,23 @@
+{
+  "engine": "foundry",
+  "scenario": "E4 cross-contract generalization",
+  "gas": {
+    "ParametricInsurance.purchaseCoverage": 270778,
+    "ParametricInsurance.resolveCoverage": 152797
+  },
+  "runtime_bytecode_bytes": {
+    "ParametricInsurance": 6747,
+    "ReinsurancePool": 3363
+  },
+  "runtime_bytecode_keccak256": {
+    "ParametricInsurance": "0x68245a4bf0e5e351330132c717b4512bc3c40aba29b804ba417d225a58c896d1",
+    "ReinsurancePool": "0x29b936ff4503cdd480e425338472657b118fe1fc59eb33f57444273b678d1adc"
+  },
+  "assertions": {
+    "parametric_trigger_exact": true,
+    "parametric_below_trigger_stays_active": true,
+    "parametric_expiry_no_payout": true,
+    "parametric_insufficient_balance_atomic": true,
+    "reinsurance_share_and_asset_boundaries": true
+  }
+}

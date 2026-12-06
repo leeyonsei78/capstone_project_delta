@@ -30,6 +30,7 @@ if command -v forge >/dev/null 2>&1; then
   forge test --match-contract '^(PatchedRegressionTest|FundedInterestTest|RepairGasTest|UnderwritingTest)$' # 인수·수리 회귀·가스
   forge test --match-contract "E3P3LivenessTest"         # E3 P3-D 경계·지급능력 게이트
   forge test --match-contract "E3GasTest"                # E3 gas·runtime bytecode
+  forge test --match-contract '^(E4ParametricInvariantTest|E4ReinsuranceInvariantTest|E4DeterministicBoundaryTest)$' # E4 계약 일반화
   forge test --match-path "test/Invariants.t.sol" || true # §5 (I2/I3 탐지 FAIL = 기대)
   forge test -vvvv > ../results/forge_test_full.log 2>&1 || true
   cd ../simulator

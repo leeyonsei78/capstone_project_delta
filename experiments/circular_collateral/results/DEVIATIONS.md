@@ -104,3 +104,10 @@
 - 초기 Solidity 점검에서 `oracleVerifyAndProcess`가 P3 지급능력 gate를 우회할 수 있음을 발견했다. patched base에 자동청구·Oracle 지급·수동 지급·만기환급의 공통 solvency gate를 반영하고, 이를 Foundry/Hardhat의 `Reserve gate` 통제로 검증했다. 원본 `blockchain-dental/`은 수정하지 않았다.
 - Foundry E3 경계·lifecycle 6건과 Hardhat EVM 고정 통제 7건은 모두 통과했다. E1의 3,000개 확률적 이벤트열 전체를 Solidity로 재생한 것은 아니므로 E3 온체인 결과는 경계·lifecycle 검증으로 한정한다.
 - E3 gas/bytecode는 같은 solc 0.8.20, viaIR, optimizer runs=1, Paris 조건에서 별도 측정했다. P3-D runtime 28,531바이트가 EVM 24,576바이트 제한을 초과하므로 즉시 배포 가능성은 주장하지 않는다.
+
+## D-2026-12-06-05 — E4 독립 계약 일반화
+
+- E4 계획은 커밋 `5ba1ea5`로 구현·실행 전에 고정했다. E1–E3의 원자료와 원본 `blockchain-dental/contracts/`는 변경하지 않았다.
+- `ParametricInsurance.sol`과 `ReinsurancePool.sol`을 독립 대상으로 선택하고, 각 계약의 토큰 흐름·상태 의미에 맞는 Handler ghost ledger를 별도로 작성했다. 두 계약 모두 Foundry 256 runs/depth 100에서 25,600 calls를 실행했다.
+- PI-1~PI-3, RP-1~RP-3 및 trigger/expiry/부족 잔액/지분 인출 경계를 모두 통과했다. 이는 두 계약의 보편적 안전성 증명이 아니라 불변식 검증 절차의 제한된 portability 증거다.
+- E4는 동일 `MockUSDC`와 합성 Handler를 사용했으며, 외부 oracle·실제 보험 데이터·다른 token implementation까지의 일반화는 수행하지 않았다. 결과는 `results/e4_cross_contract/`에 별도 보존한다.

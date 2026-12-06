@@ -1,0 +1,45 @@
+﻿No files changed, compilation skipped
+
+Ran 1 test for test/E4CrossContract.t.sol:E4DeterministicBoundaryTest
+[PASS] test_E4DeterministicBoundariesAndGas() (gas: 11174529)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.61ms (2.19ms CPU time)
+
+Ran 1 test for test/E4CrossContract.t.sol:E4ReinsuranceInvariantTest
+[PASS]
+E4ReinsuranceInvariantTest invariants:
+[PASS] invariant_RP1_assetConservation
+[PASS] invariant_RP2_shareConservation
+[PASS] invariant_RP3_assetsNeverNegative
+ E4ReinsuranceInvariantTest invariants (runs: 256, calls: 25600, reverts: 0)
+
+??---------------------+----------+-------+---------+----------??| Contract             | Selector | Calls | Reverts | Discards |
++==============================================================+
+| ReinsuranceE4Handler | deposit  | 8517  | 0       | 0        |
+|----------------------+----------+-------+---------+----------|
+| ReinsuranceE4Handler | draw     | 8551  | 0       | 0        |
+|----------------------+----------+-------+---------+----------|
+| ReinsuranceE4Handler | withdraw | 8532  | 0       | 0        |
+??---------------------+----------+-------+---------+----------??
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.53s (3.53s CPU time)
+
+Ran 1 test for test/E4CrossContract.t.sol:E4ParametricInvariantTest
+[PASS]
+E4ParametricInvariantTest invariants:
+[PASS] invariant_PI1_cashConservation
+[PASS] invariant_PI2_payoutConservation
+[PASS] invariant_PI3_stateAndSolvency
+ E4ParametricInvariantTest invariants (runs: 256, calls: 25600, reverts: 0)
+
+??--------------------+--------------+-------+---------+----------??| Contract            | Selector     | Calls | Reverts | Discards |
++=================================================================+
+| ParametricE4Handler | advance      | 6344  | 0       | 0        |
+|---------------------+--------------+-------+---------+----------|
+| ParametricE4Handler | ownerDeposit | 6522  | 0       | 0        |
+|---------------------+--------------+-------+---------+----------|
+| ParametricE4Handler | purchase     | 6333  | 0       | 0        |
+|---------------------+--------------+-------+---------+----------|
+| ParametricE4Handler | resolve      | 6401  | 0       | 0        |
+??--------------------+--------------+-------+---------+----------??
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.37s (11.37s CPU time)
+
+Ran 3 test suites in 11.38s (14.90s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
