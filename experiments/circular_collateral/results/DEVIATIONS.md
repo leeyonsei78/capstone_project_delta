@@ -81,3 +81,17 @@
 - P3는 발행 시점 인수 게이트이므로, 무현금 신규 발행 경로는 P3/P_all에서 거절했다. 정상 약관대출의 오탐 검사는 이미 발행되어 84개월 현금 납입을 완료한 통제 증권에서 별도로 수행했다. 이 통제는 사후 대출이 P3 인수 게이트의 재평가 대상이라는 주장을 하지 않는다.
 - Python과 Solidity adapter의 E2 비교는 `e2_7plus3_crosscheck.json`에 Hardhat EVM(solc 0.8.20)으로 기록했다(6 masks × 20 fields, tolerance 0). 기존 D-2026-12-04-02와 같은 이유로 이 E2 교차검증의 EVM 엔진 표기는 Hardhat이며, Foundry는 별도 회귀 테스트로만 실행한다.
 - E2는 재보험 회수·대사 지표를 만들지 않았다. E1에서 기록한 재보험 범위 제외와 I5/P4의 실체화·수익원 조건은 그대로 Limitations에 반영한다.
+
+## D-2026-12-06-02 — E2 구조적 민감도·경계 통제
+
+- SCIE 심사 대응용 보강으로 직접납입 기간 6개, 대환 기간 6개, 단리율 3개를 조합한 108개 결정 셀을 추가했다. 이는 사후 보강 분석이며 E1 사전등록 결과와 주 E2 파일을 수정하지 않는다.
+- 보강 분석은 B0 담보 팽창의 대환기간 단조성, P2의 현금납입 50% 경계, 금리 변화가 원금 기준 담보 팽창과 독립인지 검증한다. 정상 약관대출은 수리 마스크 5개를 라벨링한 Python ledger 경계 표에서 현금담보 한도의 25/50/75/100% 요청을 허용하고 100.01% 요청을 거절하는지 확인했다.
+- 민감도 격자는 동일한 정수 원장식을 Python에서 평가했다. 주 E2 84+36개월·375 bps 셀은 `e2_summary.json`과 B0 장부·담보 팽창 값이 일치한다. 이 보강분 자체는 모든 격자 셀을 EVM에서 재생하지 않으며, 주 E2의 6-mask·20-field Hardhat EVM 교차검증을 보완하는 구조적 분석으로 보고한다.
+
+## D-2026-12-06-03 — 독립 Ubuntu 재현
+
+- 기존 결과를 덮어쓰지 않는 VirtualBox Ubuntu VM의 clean clone에서 커밋 `7098fed642c5a9db6fc02419c7d14ea76659dfce`를 checkout하고 E1·E2의 핵심 산출물을 재실행했다. Python 3.12.3, Foundry 1.10.1, solc 0.8.20을 사용했고, Hardhat 전체 회귀는 Node 22.14.0으로 프로젝트 디렉터리에서 직접 실행해 185 passing을 확인했다. 원문 로그와 독립 산출물 스냅샷은 `results/reproduction_ubuntu/`에 있다.
+- Ubuntu 실행에서 E1 3,000회 결과는 B0 I2=1.0, I3=0.893, I4=1.0, I5=1.0, 지급 실패율=0.899945로 기존 결과와 일치했다. E2는 6 masks × 20 fields, Hardhat EVM, 정수 허용오차 0에서 `all_match=true`였고, 사전 선택 30-run 프로브도 Hardhat과 Foundry 각각 `all_match=true`였다.
+- Foundry 통과군은 Spike-0 4건, Crosscheck30 1건, E2 2건, P1/P2 회귀 3건, 이자 5건, underwriting 1건, gas 1건이다. I1 통과와 I2/I3/I4 의도적 탐지 실패는 별도 로그로 보존했으며 일반 회귀 테스트 실패로 집계하지 않았다.
+- `run_all.sh`는 clean clone에서 CRLF 때문에 직접 실행 시 `pipefail` 오류가 났다. 원본을 수정하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 clean commit에 `harness/package.json`이 없어 OpenZeppelin 설치용 package manifest를 VM에만 임시 생성했다. 두 실행환경 편차 모두 원문 로그와 함께 공개한다.
+- Foundry 30-run 프로브에서 `policyLoans` getter의 첫 반환값(`policyId`)을 대출금으로 읽던 테스트 하네스 destructuring 오류를 발견해 `Crosscheck30.t.sol`만 수정했다. 원본 `blockchain-dental` Solidity는 변경하지 않았고, 수정 후 Foundry·Python 비교를 허용오차 0으로 재실행했다.

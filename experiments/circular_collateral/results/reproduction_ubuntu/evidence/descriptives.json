@@ -1,0 +1,566 @@
+{
+  "engine": "python-sim (J-1)",
+  "n_runs": 3000,
+  "versions": {
+    "B0": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 1.0,
+        "first_month_median": 3.0,
+        "first_month_ci": {
+          "point": 3.0,
+          "lo": 3.0,
+          "hi": 3.0,
+          "n": 3000
+        }
+      },
+      "i3": {
+        "violation_rate": 0.893,
+        "first_month_median": 9.0,
+        "first_month_ci": {
+          "point": 9.0,
+          "lo": 9.0,
+          "hi": 10.0,
+          "n": 2679
+        }
+      },
+      "i4": {
+        "violation_rate": 1.0,
+        "first_month_median": 1.0,
+        "first_month_ci": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 3000
+        }
+      },
+      "i5": {
+        "violation_rate": 1.0,
+        "first_month_median": 2.0,
+        "first_month_ci": {
+          "point": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n": 3000
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.034448834,
+        "lo": 0.034161190725,
+        "hi": 0.03473228958333333,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0357485366666666,
+        "lo": 1.0354403176,
+        "hi": 1.0360538852166667,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.0055588726666669,
+        "lo": 0.9996296075083332,
+        "hi": 1.0113543568166667,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.0413860586666666,
+        "lo": 1.035250834375,
+        "hi": 1.0473850711333332,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.899945,
+      "final_balance_median_usdc": 518.8114565
+    },
+    "P1": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i3": {
+        "violation_rate": 0.893,
+        "first_month_median": 9.0,
+        "first_month_ci": {
+          "point": 9.0,
+          "lo": 9.0,
+          "hi": 10.0,
+          "n": 2679
+        }
+      },
+      "i4": {
+        "violation_rate": 1.0,
+        "first_month_median": 1.0,
+        "first_month_ci": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 3000
+        }
+      },
+      "i5": {
+        "violation_rate": 1.0,
+        "first_month_median": 2.0,
+        "first_month_ci": {
+          "point": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n": 3000
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.034448834,
+        "lo": 0.034161190725,
+        "hi": 0.03473228958333333,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0357485366666666,
+        "lo": 1.0354403176,
+        "hi": 1.0360538852166667,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.0413860586666666,
+        "lo": 1.035250834375,
+        "hi": 1.0473850711333332,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.0413860586666666,
+        "lo": 1.035250834375,
+        "hi": 1.0473850711333332,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.899945,
+      "final_balance_median_usdc": 518.8114565
+    },
+    "P2": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 1.0,
+        "first_month_median": 3.0,
+        "first_month_ci": {
+          "point": 3.0,
+          "lo": 3.0,
+          "hi": 3.0,
+          "n": 3000
+        }
+      },
+      "i3": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i4": {
+        "violation_rate": 1.0,
+        "first_month_median": 1.0,
+        "first_month_ci": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 3000
+        }
+      },
+      "i5": {
+        "violation_rate": 1.0,
+        "first_month_median": 2.0,
+        "first_month_ci": {
+          "point": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n": 3000
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.03170280433333333,
+        "lo": 0.031442006233333326,
+        "hi": 0.031963638824999994,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0327974076666666,
+        "lo": 1.0325197292083332,
+        "hi": 1.0330765166916664,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.0141605986666666,
+        "lo": 1.0078923690583335,
+        "hi": 1.0202425374583333,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.047365713,
+        "lo": 1.0409162756416666,
+        "hi": 1.0536240476666665,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.897423,
+      "final_balance_median_usdc": 432.5831535
+    },
+    "P3": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 1.0,
+        "first_month_median": 3.0,
+        "first_month_ci": {
+          "point": 3.0,
+          "lo": 3.0,
+          "hi": 3.0,
+          "n": 3000
+        }
+      },
+      "i3": {
+        "violation_rate": 0.956667,
+        "first_month_median": 10.0,
+        "first_month_ci": {
+          "point": 10.0,
+          "lo": 10.0,
+          "hi": 10.0,
+          "n": 2870
+        }
+      },
+      "i4": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i5": {
+        "violation_rate": 1.0,
+        "first_month_median": 2.0,
+        "first_month_ci": {
+          "point": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n": 3000
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.032816606666666664,
+        "lo": 0.03255054710000001,
+        "hi": 0.03308332404166667,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0339917303333332,
+        "lo": 1.0337065905166667,
+        "hi": 1.0342775639250001,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.012103072,
+        "lo": 1.0017222722499999,
+        "hi": 1.0222738721166666,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.046401346,
+        "lo": 1.0357066308499998,
+        "hi": 1.0568986933916669,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.0,
+      "final_balance_median_usdc": 551.4884555
+    },
+    "P4": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 1.0,
+        "first_month_median": 3.0,
+        "first_month_ci": {
+          "point": 3.0,
+          "lo": 3.0,
+          "hi": 3.0,
+          "n": 3000
+        }
+      },
+      "i3": {
+        "violation_rate": 0.893,
+        "first_month_median": 9.0,
+        "first_month_ci": {
+          "point": 9.0,
+          "lo": 9.0,
+          "hi": 10.0,
+          "n": 2679
+        }
+      },
+      "i4": {
+        "violation_rate": 1.0,
+        "first_month_median": 1.0,
+        "first_month_ci": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n": 3000
+        }
+      },
+      "i5": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.034448834,
+        "lo": 0.034161190725,
+        "hi": 0.03473228958333333,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0357485366666666,
+        "lo": 1.0354403176,
+        "hi": 1.0360538852166667,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.0055588726666669,
+        "lo": 0.9996296075083332,
+        "hi": 1.0113543568166667,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.0413860586666666,
+        "lo": 1.035250834375,
+        "hi": 1.0473850711333332,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.899945,
+      "final_balance_median_usdc": 518.8114565
+    },
+    "P_all": {
+      "i1": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i2": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i3": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i4": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "i5": {
+        "violation_rate": 0.0,
+        "first_month_median": null,
+        "first_month_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0
+        }
+      },
+      "phantom_ratio": {
+        "point": 0.030594735,
+        "lo": 0.030346454358333337,
+        "hi": 0.030837530116666668,
+        "n": 3000
+      },
+      "inflation_factor": {
+        "point": 1.0316120656666667,
+        "lo": 1.0313480571,
+        "hi": 1.0318707635,
+        "n": 3000
+      },
+      "loss_ratio_booked": {
+        "point": 1.055003072,
+        "lo": 1.0444569532916665,
+        "hi": 1.0654036116916668,
+        "n": 3000
+      },
+      "loss_ratio_cash": {
+        "point": 1.055003072,
+        "lo": 1.0444569532916665,
+        "hi": 1.0654036116916668,
+        "n": 3000
+      },
+      "payment_failure_rate": 0.0,
+      "final_balance_median_usdc": 464.113935
+    }
+  },
+  "B0_by_cell": {
+    "0": {
+      "lambda_": 0.5,
+      "severity": 0.05,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8769,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "1": {
+      "lambda_": 0.5,
+      "severity": 0.18,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.9189,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "2": {
+      "lambda_": 0.5,
+      "severity": 0.4,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8919,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "3": {
+      "lambda_": 2.0,
+      "severity": 0.05,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8799,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "4": {
+      "lambda_": 2.0,
+      "severity": 0.18,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.9249,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "5": {
+      "lambda_": 2.0,
+      "severity": 0.4,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8769,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "6": {
+      "lambda_": 6.0,
+      "severity": 0.05,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8649,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "7": {
+      "lambda_": 6.0,
+      "severity": 0.18,
+      "n": 333,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.9069,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    },
+    "8": {
+      "lambda_": 6.0,
+      "severity": 0.4,
+      "n": 336,
+      "i1_rate": 0.0,
+      "i2_rate": 1.0,
+      "i3_rate": 0.8958,
+      "i4_rate": 1.0,
+      "i5_rate": 1.0
+    }
+  }
+}

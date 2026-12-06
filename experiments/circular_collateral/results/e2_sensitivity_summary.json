@@ -1,0 +1,80 @@
+{
+  "engine": "python-sim (E2 supplementary sensitivity)",
+  "status": "post hoc supplementary; E1 and primary E2 unchanged",
+  "design": {
+    "direct_months": [
+      12,
+      24,
+      36,
+      60,
+      84,
+      96
+    ],
+    "financed_months": [
+      0,
+      12,
+      24,
+      36,
+      48,
+      60
+    ],
+    "apr_bps": [
+      0,
+      375,
+      750
+    ],
+    "grid_rows": 108,
+    "normal_loan_masks": [
+      "P1",
+      "P2",
+      "P3",
+      "P1+P2",
+      "P1+P2+P3"
+    ],
+    "normal_loan_ratios_bps": [
+      2500,
+      5000,
+      7500,
+      10000,
+      10001
+    ]
+  },
+  "main_case": {
+    "matches_primary_e2_b0": true,
+    "matches_primary_e2": {
+      "direct_months": 84,
+      "financed_months": 36,
+      "apr_bps": 375,
+      "direct_premiums_krw": 84287280,
+      "financed_principal_krw": 36123120,
+      "premium_total_krw": 120410400,
+      "premium_increase_pct": 42.857143,
+      "b0_books_krw": 120410400,
+      "b0_phantom_ratio": 0.3,
+      "b0_max_loan_krw": 67429824,
+      "cash_only_max_loan_krw": 47200876,
+      "b0_collateral_inflation_krw": 20228948,
+      "b0_collateral_inflation_pct": 42.857145,
+      "p2_cap_months": 42,
+      "p2_accepted_financed_months": 36,
+      "p2_rejected_financed_months": 0,
+      "p2_collateral_inflation_krw": 0,
+      "simple_interest_krw": 4063851,
+      "aggregate_settlement_krw": 40186971,
+      "p3_unbacked_issuance_accepted": false
+    }
+  },
+  "robustness": {
+    "b0_inflation_non_decreasing_with_financed_months": true,
+    "p2_rejection_matches_fifty_percent_cap": true,
+    "apr_changes_interest_not_principal_inflation": true
+  },
+  "normal_loan_boundary": {
+    "in_range_accepted": 20,
+    "in_range_expected": 20,
+    "over_limit_rejected": 5,
+    "over_limit_expected": 5,
+    "all_controls_pass": true
+  },
+  "figure": false
+}

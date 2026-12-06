@@ -19,6 +19,7 @@ Foundry 1.10.1 설치 후 온체인 재수행(원본 .sol 미수정, 상속 하�
   autoCover→repay→requestLoan ⇒ loan 1.68 > cap 1.12). `invariant/onchain_invariants.md`.
 - **교차검증**(§7.3): Python J-1 vs Foundry **10/10 허용오차-0 일치**(`mc/crosscheck.json`).
 - **§7.3 보강 교차검증**: 등록 배분에서 선택한 30개 실행 ID(9셀 × 3 + 셀 0·4·8의 추가 1회)를 동일한 8개 이벤트열로 재생했다. Python J-1과 Solidity 0.8.20을 Hardhat 로컬 EVM에서 실행한 결과, 잔액·장부 보험료·지급 청구·누적납입·누적청구·증권 활성상태·대출 상태·대출금의 **30/30 실행, 8/8 필드 허용오차-0 일치**(`mc/crosscheck30_python.json`, `mc/crosscheck30_hardhat.json`). Foundry용 동일 테스트 소스는 `harness/test/Crosscheck30.t.sol`에 보존했으나 이 Windows 세션에서는 SVM 홈 탐색 오류로 재컴파일하지 못했다.
+- **독립 Ubuntu 재현**: clean clone 커밋 `7098fed642c5a9db6fc02419c7d14ea76659dfce`에서 같은 30-run 프로브를 Foundry로 재실행했다. `policyLoans` getter 반환값을 잘못 읽던 테스트 하네스 destructuring을 수정한 뒤 Python–Foundry가 **30/30, 8/8 허용오차-0 일치**했다. 원본 `blockchain-dental` Solidity는 수정하지 않았다. 전체 기록은 `reproduction_ubuntu/`에 있다.
 - **가스**(§8.2, `gas/gas_report.json`): autoCover 186,491 · submitClaim(auto) 409,593 ·
   requestPolicyLoan 184,271 · adminPayMaturityRefund 89,304 · **_compound 30d/365d/3650d =
   125k/208k/1,032k gas**(O(경과일) 루프 = D9, P4의 폐형식 교체 근거).
@@ -112,14 +113,44 @@ Python J-1로 B0 주 분석의 매 여섯 번째 실행 ID(6~3,000)를 선택했
 
 같은 실행끼리 뺀 환급액 차이의 중앙값은 +10,994.98 USDC였다.
 
+### 5.3 E2 — 별도 `7+3` 영업 사례
+
+E2는 E1의 사전등록 파라미터·시드·원자료를 변경하지 않는 별도 사후 시나리오다. 원화 정수 단위에서 월 보험료 1,003,420원, 직접 납입 84개월, 대환 36개월, 연 3.75% 단리로 계산했다. 원본 컨트랙트가 증권당 활성 약관대출 1건만 표현하므로 36개월 대환분은 별도 aggregate ledger adapter로 모델링했으며, E1 온체인 결과를 대체하지 않는다.
+
+| 항목 | 결과 |
+|---|---:|
+| 직접 납입 합계 | 84,287,280원 |
+| 대환 원금 | 36,123,120원 |
+| 보험료 원금 증가율 | 42.857143% |
+| B0 장부 보험료 | 120,410,400원 |
+| B0 담보 팽창 | 20,228,948원 |
+| P2 현금담보 기준 최대 대출 | 47,200,876원 |
+| P3/P_all 무현금 신규 발행 | 거절 |
+| 정상 현금대출 통제 | 수리 마스크 5/5 허용 |
+
+Python과 Solidity adapter는 Hardhat EVM(solc 0.8.20)에서 6 masks × 20 fields를 정수 허용오차 0으로 일치시켰다(`e2_7plus3_crosscheck.json`). Foundry E2 회귀 2건도 독립 Ubuntu에서 통과했다. P3 결과는 발행 시점 인수 게이트이며, 모든 약관대출 금지를 의미하지 않는다.
+
+### 5.4 E2 구조적 민감도·경계 통제
+
+직접 납입 6개 × 대환 기간 6개 × 단리율 3개, 총 108개 결정 셀을 Python에서 별도 실행했다. B0 담보 팽창의 대환기간 단조성, P2 현금납입 50% 경계, 금리와 원금 기준 담보 팽창의 분리를 모두 확인했다. 주 E2의 84+36개월·375 bps 셀은 기존 B0 장부·담보 팽창 값과 일치한다.
+
+84개월 직접납입에서 P2 경계는 42개월이다. 60개월 대환 셀은 42개월을 허용하고 18개월을 거절했다. 별도 Python 정상 현금대출 경계 표는 수리 마스크 5개를 라벨링한 20개 한도 이내 요청을 모두 허용하고, 5개 한도 초과 요청을 모두 거절했다. 이 보강은 사후 분석이며 모든 민감도 셀을 EVM에서 재생한 결과가 아니다. 원자료는 `e2_7plus3_sensitivity.csv`, `e2_7plus3_normal_loan_boundary.csv`, `e2_sensitivity_summary.json`이다.
+
+### 5.5 독립 재현 결과
+
+독립 Ubuntu VM에서 3,000회 E1 요약은 B0 I2=1.0, I3=0.893, I4=1.0, I5=1.0, 지급 실패율=0.899945로 기존 결과와 일치했다. Node 22.14.0으로 프로젝트 디렉터리에서 직접 실행한 Hardhat 회귀는 185 passing이었다. Foundry 통과군은 Spike-0 4건, Crosscheck30 1건, E2 2건, P1/P2 회귀 3건, 이자 5건, underwriting 1건, gas 1건이다. I1 통과와 I2/I3/I4 의도적 탐지 실패는 일반 회귀 실패가 아니라 결함 탐지 증거로 별도 보존했다.
+
 ## 6. 파일 목록과 해시
 - `MANIFEST.sha256` 참조. 주요: `mc/raw/run_00001.csv`..`run_03000.csv`(3,000), `mc/all_runs.csv`(3,000행),
   `mc/checkpoints.csv`(9,000행=3,000×{12,24,36}), `mc/variants/{P1..P_all}/all_runs.csv`,
   `stats/*.json`, `spike0/*`, `invariant/minimal_sequences.md`, `figures/F1..F5.png`,
-  `capital_efficiency.json`, `mc/crosscheck30_*.json`, `git_diff.patch`, `commits.txt`.
+  `capital_efficiency.json`, `mc/crosscheck30_*.json`, `e2_7plus3_*.csv/json`,
+  `e2_sensitivity_summary.json`, `git_diff.patch`, `commits.txt`.
+- 독립 재현 원문·스냅샷·해시: `reproduction_ubuntu/ubuntu_reproduction.log`,
+  `reproduction_ubuntu/evidence/`, `reproduction_ubuntu/SHA256SUMS.txt`.
 
 ## 7. 하지 못한 것 / 확인되지 않은 것 (정직하게)
-1. **온체인 수행 범위**: Foundry 1.10.1로 ①Solidity Spike-0(4/4 PASS) ②불변식 fuzz(runs256/depth100: I1 PASS·I2/I3 반례) ③기존 결정적 교차검증(10/10) ④가스 ⑤바이트코드 keccak을 완료했다. §7.3 보강분은 같은 30개 선택 실행 ID와 고정 이벤트열을 Hardhat 로컬 EVM에서 재생해 30/30, 8/8 필드 일치를 확인했다. Foundry용 `Crosscheck30.t.sol`은 작성했으나 이 Windows 세션의 SVM 홈 탐색 오류로 새 테스트를 컴파일하지 못했다. 이 보강분은 원래 3,000회 확률적 이벤트열을 온체인에서 그대로 재생한 결과가 아니라, 동일 상태전이를 검증하는 결정적 프로브다. I4의 랜덤 fuzz 가중치는 사용자 결정으로 범위에서 제외했다. P3와 P_all의 온체인 검증 범위는 신규 인수까지이며, 발급을 전제로 하는 지급 게이트의 실행 및 비용은 비교 불가다.
+1. **온체인 수행 범위**: Foundry 1.10.1로 ①Solidity Spike-0(4/4 PASS) ②불변식 fuzz(runs256/depth100: I1 PASS·I2/I3 반례) ③기존 결정적 교차검증(10/10) ④가스 ⑤바이트코드 keccak을 완료했다. §7.3 보강분은 Windows에서 Hardhat으로 30/30, 8/8 필드 일치를 확인했고, 독립 Ubuntu에서 Foundry도 같은 프로브를 30/30, 8/8 허용오차-0으로 재검증했다. 이 보강분은 원래 3,000회 확률적 이벤트열을 온체인에서 그대로 재생한 결과가 아니라, 동일 상태전이를 검증하는 결정적 프로브다. I4의 랜덤 fuzz 가중치는 사용자 결정으로 범위에서 제외했다. P3와 P_all의 온체인 검증 범위는 신규 인수까지이며, 발급을 전제로 하는 지급 게이트의 실행 및 비용은 비교 불가다.
 2. **행동 모형 가정**: 납입/대환/상환/약관대출 uptake(3%/월)/청구/만기 타임라인은 run_mc.py에 문서화한
    가정이다. 사전 고정 파라미터(λ, s, P, 한도, 준비금, 시드 등)는 바꾸지 않았으나, 행동 가정 자체는
    온체인 교차검증으로 확정되어야 한다.
@@ -127,3 +158,4 @@ Python J-1로 B0 주 분석의 매 여섯 번째 실행 ID(6~3,000)를 선택했
    풀 손실(drawForClaim) 전파·조기해지 페널티 상호작용은 단순화했다.
 4. **만기 분산(12/24/36)**: 01이 정확한 만기일을 명시하지 않아 체크포인트에 맞춰 분산 배정한 선택(QUESTIONS.md).
 5. **재보험**: 범위 밖(01 §1.5). ceding 5%는 고정 유출로만 계상(I1에 X로 반영), 회수·대사 지표는 만들지 않음.
+6. **독립 실행환경 편차**: clean clone의 `run_all.sh`는 CRLF 때문에 직접 실행되지 않아 원본을 변경하지 않고 실행 시 `tr -d '\r'`로 정규화했다. 또한 harness package manifest가 커밋에 없어 OpenZeppelin 설치용 manifest를 VM에만 생성했다. 독립 재현은 환경 의존성 검증이며, 새 사전등록 실험이나 3,000 trajectory 온체인 재생을 의미하지 않는다.

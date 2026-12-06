@@ -43,6 +43,10 @@ P3/P_all은 사전등록 인수 조건에서 Foundry 청약 50건을 모두 거�
 
 Python과 별도 Solidity E2 ledger adapter는 6개 마스크·20개 필드를 허용오차 0으로 일치했다. E2 JSON 교차검증 엔진은 Hardhat EVM(solc 0.8.20)이며, Foundry는 별도 회귀 테스트로 실행했다. 원본 E1 컨트랙트는 증권당 활성 대출 1건만 표현하므로, E2의 36개월 대환분은 별도 aggregate adapter로 모델링했다.
 
+기존 Windows 결과를 덮어쓰지 않고, 커밋 `7098fed642c5a9db6fc02419c7d14ea76659dfce`의 clean clone을 VirtualBox Ubuntu에서 독립 재현했다. E1 3,000회 B0 수치가 일치했고, E2 6-mask·20-field 비교와 선택 30-run 프로브가 Hardhat에서 허용오차 0으로 일치했다. 30-run 프로브는 Foundry에서도 허용오차 0으로 일치했으며, Node 22.14.0 직접 실행 Hardhat 회귀는 185 passing이었다. 이는 새 사전등록 실험이 아니라 실행환경 독립성 검증이다. 전체 로그·해시·JSON 스냅샷은 `results/reproduction_ubuntu/`에 저장했다.
+
+SCIE 심사 대응용 보강으로 직접납입 기간 6개 × 대환 기간 6개 × 금리 3개, 총 108개 결정 셀의 민감도 분석을 별도 실행했다. B0 담보 팽창은 대환기간이 늘수록 단조 증가했고, P2의 거절량은 현금납입 50% 경계를 정확히 따랐다. 84개월 직접납입의 P2 경계는 42개월이며, 60개월 대환을 시도하면 42개월을 허용하고 18개월을 거절했다. 별도 Python 정상 현금대출 경계 표는 수리 마스크 5개를 라벨링해 한도 이내 요청 20/20건을 허용하고, 한도 초과 5/5건을 거절했다. 이 분석은 사후 보강이며 E1과 주 E2 결과를 변경하지 않는다.
+
 재보험 회수·대사 지표는 만들지 않았다. ceding은 고정 유출·회수 0으로 두었고, I5/P4는 펀드별 실제 수익원 조건을 포함한 기존 범위로 유지했다. 모든 편차는 `experiments/circular_collateral/results/DEVIATIONS.md`에 기록했다.
 
 ## 산출물
@@ -51,6 +55,12 @@ Python과 별도 Solidity E2 ledger adapter는 6개 마스크·20개 필드를 �
 - `experiments/circular_collateral/results/e2_7plus3_monthly.csv`
 - `experiments/circular_collateral/results/e2_7plus3_acceptance.csv`
 - `experiments/circular_collateral/results/e2_7plus3_crosscheck.json`
+- `experiments/circular_collateral/results/e2_7plus3_sensitivity.csv`
+- `experiments/circular_collateral/results/e2_7plus3_normal_loan_boundary.csv`
+- `experiments/circular_collateral/results/e2_sensitivity_summary.json`
 - `experiments/circular_collateral/results/figures/e2_7plus3_ledger.png`
+- `experiments/circular_collateral/results/figures/e2_7plus3_sensitivity.png`
+- `experiments/circular_collateral/results/reproduction_ubuntu/ubuntu_reproduction.log`
+- `experiments/circular_collateral/results/reproduction_ubuntu/evidence/`
 - `paper/draft_en.md`
 - `paper/numbers.csv`

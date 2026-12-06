@@ -1,0 +1,1279 @@
+Sun Dec  6 08:39:43 AM UTC 2026
+commit=7098fed642c5a9db6fc02419c7d14ea76659dfce
+python=Python 3.12.3
+node=v18.19.1
+npm=9.2.0
+forge=forge Version: 1.10.1
+solc=0.8.20+commit.a1b79de6.Emscripten.clang
+...                                                                      [100%]
+3 passed in 0.02s
+experiments/circular_collateral/run_all.sh: line 3: set: pipefail: invalid option name
+
+RETRY_AFTER_CRLF_NORMALIZATION=Sun Dec  6 08:40:19 AM UTC 2026
+G1: {"engine": "python-sim (J-1)", "first_autocover_ok": true, "second_autocover_reverted": true, "consecutive_successes": 1, "total_paid_after": 300000000, "cash_paid_after": 200000000, "inflation_factor": 1.5, "H0_rejected": true, "note": "H0(12배 팽창) 기각. 증권당 대출 1건 제한(L798)으로 연속 대환은 상환 없이는 1회."}
+G2: {"engine": "python-sim (J-1)", "claim_amount_usdc": 50000, "auto_pay_result": "paid", "paid": true, "balance_before_usdc": 50095, "balance_after_usdc": 95, "initial_reserve_usdc": 50000, "reserve_ratio": 0.0019, "oracle_mode": true, "note": "자동지급 1건(보장한도 20%)이 준비금 전액(50,000)을 소진 → reserve_ratio≈0."}
+G3: {"engine": "python-sim (J-1)", "B0_faucet": "...", "real_token_no_faucet": "...", "note": "faucet 모드(B0)에서는 인출 시 이자를 발행해 인출이 성공하나, I5 불변식은 미확정 이자가 실예치로 뒷받침되지 않아 위반. 실토큰(파우셋 제거)에서는 고정APR 인출이 revert — '발행 의존 회계'(D9)의 실패 모드. P4가 닫음."}
+Spike-0 written to /home/lab/reproduction_7098fed/repo/experiments/circular_collateral/results/spike0
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+  ... 300/500
+DONE: 500 runs, all_runs.csv rows=500
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+  ... 300/3000
+  ... 600/3000
+  ... 900/3000
+  ... 1200/3000
+  ... 1500/3000
+  ... 1800/3000
+  ... 2100/3000
+  ... 2400/3000
+  ... 2700/3000
+  ... 3000/3000
+DONE: 3000 runs, all_runs.csv rows=3000
+stats written. B0 violation rates: {'i1': 0.0, 'i2': 1.0, 'i3': 0.893, 'i4': 1.0, 'i5': 1.0}
+payment_failure_rate B0: 0.899945  P3: 0.0  P_all: 0.0
+B0     required_reserve≈12,378,158 USDC (I4 rate 0.0481, feasible=True), coverage_capacity@50k=85,029 USDC
+P1     required_reserve≈12,378,158 USDC (I4 rate 0.0481, feasible=True), coverage_capacity@50k=85,029 USDC
+P2     required_reserve≈12,387,007 USDC (I4 rate 0.0481, feasible=True), coverage_capacity@50k=85,104 USDC
+P3     required_reserve≈1,076 USDC (I4 rate 0.0, feasible=True), coverage_capacity@50k=85,062 USDC
+P4     required_reserve≈12,378,158 USDC (I4 rate 0.0481, feasible=True), coverage_capacity@50k=85,029 USDC
+P_all  required_reserve≈1,076 USDC (I4 rate 0.0, feasible=True), coverage_capacity@50k=85,025 USDC
+capital_efficiency.json + gas_report.json(N/A) written.
+figures written: ['F1_survival_curves.png', 'F2_detection_matrix.png', 'F3_capital_coverage.png', 'F4_loss_ratio_distortion.png', 'F5_cell_violation.png', 'e2_7plus3_ledger.png']
+Compiling 36 files with Solc 0.8.20
+Solc 0.8.20 finished in 42.98s
+Compiler run successful!
+
+Ran 4 tests for test/Spike0.t.sol:Spike0Test
+[PASS] test_G1_H0() (gas: 1977231)
+[PASS] test_G2_reserveDrain() (gas: 1277338)
+[PASS] test_G3_fundIsolation() (gas: 4531207)
+[PASS] test_I4_solvencyDeficit() (gas: 1529749)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 12.97ms (14.73ms CPU time)
+
+Ran 1 test suite in 15.14ms (12.97ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 53.14s
+Compiler run successful!
+
+Ran 1 test for test/Gas.t.sol:GasTest
+[PASS] test_gas_report() (gas: 5363195)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.88ms (2.63ms CPU time)
+
+Ran 1 test suite in 9.21ms (4.88ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Compiling 13 files with Solc 0.8.20
+Solc 0.8.20 finished in 105.36s
+Compiler run successful!
+
+Ran 5 tests for test/FundedInterest.t.sol:FundedInterestTest
+[PASS] test_compound30() (gas: 443112)
+[PASS] test_compound365() (gas: 446908)
+[PASS] test_compound3650() (gas: 448268)
+[PASS] test_principalRemainsAvailableWhenOtherFundOwnsIncome() (gas: 723990)
+[PASS] test_reserveInterestSettledFromAssignedIncome() (gas: 422908)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.94ms (1.05ms CPU time)
+
+Ran 3 tests for test/PatchedRegression.t.sol:PatchedRegressionTest
+[PASS] test_P1P2_approvalAndMaturityLiabilities() (gas: 8372126)
+[PASS] test_P1_cashAndFinancedLedgers() (gas: 7649865)
+[PASS] test_P2_receivablePartialRepaymentAndCashLoan() (gas: 8024068)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.54ms (2.35ms CPU time)
+
+Ran 1 test for test/Underwriting.t.sol:UnderwritingTest
+[PASS] test_preregisteredUnderwriting() (gas: 112975679)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 61.73ms (61.54ms CPU time)
+
+Ran 1 test for test/RepairGas.t.sol:RepairGasTest
+[PASS] test_repairGas() (gas: 53487874)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 70.33ms (69.45ms CPU time)
+
+Ran 4 test suites in 73.72ms (136.53ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 64.34s
+Compiler run successful!
+{"timestamp":1796546964,"event":"failure","invariant":"invariant_I2_revenueAuthenticity","target":"test/Invariants.t.sol:InvariantI2Detect","reason":"I2: books must equal cash premiums: 3045000000 != 2945000000"}
+
+Ran 1 test for test/Invariants.t.sol:InvariantI2Detect
+[FAIL: I2: books must equal cash premiums: 3000000 != 2000000]
+	[Sequence] (original: 103, shrunk: 17)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, true]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=advance(uint256) args=[30]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=autoCover(uint256) args=[1]
+ invariant_I2_revenueAuthenticity() (runs: 14, calls: 1303, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | advance        | 135   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | autoCover      | 139   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | createPolicy   | 147   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 142   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | maturityRefund | 147   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | payPremium     | 145   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | repayLoan      | 146   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | requestLoan    | 149   | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | submitClaim    | 153   | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 550.50ms (548.84ms CPU time)
+{"timestamp":1796546965,"event":"failure","invariant":"invariant_I4_solvencyHeadroom","target":"test/Invariants.t.sol:InvariantI4Detect","reason":"I4: balance must cover unpaid obligations: 27938967116 < 36220870235"}
+
+Ran 1 test for test/Invariants.t.sol:InvariantI1Sound
+[PASS] invariant_I1_cashConservation() (runs: 256, calls: 25600, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | advance        | 2740  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | autoCover      | 2915  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | createPolicy   | 2924  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 2805  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | maturityRefund | 2945  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | payPremium     | 2812  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | repayLoan      | 2844  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | requestLoan    | 2748  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | submitClaim    | 2867  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.61s (1.60s CPU time)
+{"timestamp":1796546965,"event":"failure","invariant":"invariant_I3_nonCircularCollateral","target":"test/Invariants.t.sol:InvariantI3Detect","reason":"I3: loan must be within cash-based collateral: 168000000 > 112000000"}
+
+Ran 1 test for test/Invariants.t.sol:InvariantI3Detect
+[FAIL: I3: loan must be within cash-based collateral: 1680000 > 1120000]
+	[Sequence] (original: 92, shrunk: 14)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, true]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=advance(uint256) args=[30]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=autoCover(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=repayLoan(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=requestLoan(uint256) args=[1]
+ invariant_I3_nonCircularCollateral() (runs: 104, calls: 10325, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | advance        | 1123  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | autoCover      | 1175  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | createPolicy   | 1180  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 1122  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | maturityRefund | 1141  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | payPremium     | 1135  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | repayLoan      | 1144  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | requestLoan    | 1111  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | submitClaim    | 1194  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.34s (2.34s CPU time)
+
+Ran 1 test for test/Invariants.t.sol:InvariantI4Detect
+[FAIL: I4: balance must cover unpaid obligations: 31282253241 < 42495710143]
+	[Sequence] (original: 47, shrunk: 5)
+		sender=0x6536b3f9c154d1E052a1d09bA322d9c54782fbf0 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0xE0E26736899e585647cac10B782f9975e48f2682 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[0]
+		sender=0xc84524D62BE4BB17E565dbe2dF34725a26872291 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[0, 68099796247620628375133964911676424391601018718746709 [6.809e52]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[60, 50]
+		sender=0xd6432Ed77f5df55152692A1ec24f1A63d5b71b12 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[714727552337385400300524838409125992707773564116 [7.147e47], 3833019566557741435166008095212604597531 [3.833e39]]
+ invariant_I4_solvencyHeadroom() (runs: 234, calls: 23318, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | advance        | 2497  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | autoCover      | 2656  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | createPolicy   | 2652  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 2566  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | maturityRefund | 2686  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | payPremium     | 2558  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | repayLoan      | 2586  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | requestLoan    | 2485  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | submitClaim    | 2632  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 3.05s (3.05s CPU time)
+
+Ran 4 test suites in 3.06s (7.55s CPU time): 1 tests passed, 3 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/Invariants.t.sol:InvariantI2Detect
+[FAIL: I2: books must equal cash premiums: 3000000 != 2000000]
+	[Sequence] (original: 103, shrunk: 17)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, true]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=advance(uint256) args=[30]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=autoCover(uint256) args=[1]
+ invariant_I2_revenueAuthenticity() (runs: 14, calls: 1303, reverts: 0)
+
+Encountered 1 failing test in test/Invariants.t.sol:InvariantI3Detect
+[FAIL: I3: loan must be within cash-based collateral: 1680000 > 1120000]
+	[Sequence] (original: 92, shrunk: 14)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, true]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=advance(uint256) args=[30]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=autoCover(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=repayLoan(uint256) args=[1]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=requestLoan(uint256) args=[1]
+ invariant_I3_nonCircularCollateral() (runs: 104, calls: 10325, reverts: 0)
+
+Encountered 1 failing test in test/Invariants.t.sol:InvariantI4Detect
+[FAIL: I4: balance must cover unpaid obligations: 31282253241 < 42495710143]
+	[Sequence] (original: 47, shrunk: 5)
+		sender=0x6536b3f9c154d1E052a1d09bA322d9c54782fbf0 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=createPolicy(uint256,uint256,bool) args=[0, 0, false]
+		sender=0xE0E26736899e585647cac10B782f9975e48f2682 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=payPremium(uint256) args=[0]
+		sender=0xc84524D62BE4BB17E565dbe2dF34725a26872291 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[0, 68099796247620628375133964911676424391601018718746709 [6.809e52]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[60, 50]
+		sender=0xd6432Ed77f5df55152692A1ec24f1A63d5b71b12 addr=[test/Handler.sol:Handler]0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f calldata=submitClaim(uint256,uint256) args=[714727552337385400300524838409125992707773564116 [7.147e47], 3833019566557741435166008095212604597531 [3.833e39]]
+ invariant_I4_solvencyHeadroom() (runs: 234, calls: 23318, reverts: 0)
+
+Encountered a total of 3 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 3 failed tests
+
+Fuzz seed: 0x835a3d2ebb5ee88186817247d7cdfe785043b3c9297719ff313d6c1269aa0ff9 (use `--fuzz-seed` to reproduce)
+
+TARGETED_PASS_SUITE=Sun Dec  6 08:51:32 AM UTC 2026
+DONE: E2 files written under /home/lab/reproduction_7098fed/repo/experiments/circular_collateral/results
+HardhatError: HH1: You are not inside a Hardhat project.
+    at getUserConfigPath (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/project-structure.js:39:15)
+    at resolveConfigPath (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/config/config-loading.js:48:64)
+    at loadConfigAndTasks (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/config/config-loading.js:65:18)
+    at Object.<anonymous> (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/lib/hardhat-lib.js:30:84)
+    at Module._compile (node:internal/modules/cjs/loader:1356:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)
+    at Module.load (node:internal/modules/cjs/loader:1197:32)
+    at Module._load (node:internal/modules/cjs/loader:1013:12)
+    at Module.require (node:internal/modules/cjs/loader:1225:19)
+    at require (node:internal/modules/helpers:177:18)
+DONE. 산출물: ../results/
+DONE: E2 files written under /home/lab/reproduction_7098fed/repo/experiments/circular_collateral/results
+HardhatError: HH1: You are not inside a Hardhat project.
+    at getUserConfigPath (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/project-structure.js:39:15)
+    at resolveConfigPath (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/config/config-loading.js:48:64)
+    at loadConfigAndTasks (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/core/config/config-loading.js:65:18)
+    at Object.<anonymous> (/home/lab/reproduction_7098fed/repo/blockchain-dental/node_modules/hardhat/internal/lib/hardhat-lib.js:30:84)
+    at Module._compile (node:internal/modules/cjs/loader:1356:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)
+    at Module.load (node:internal/modules/cjs/loader:1197:32)
+    at Module._load (node:internal/modules/cjs/loader:1013:12)
+    at Module.require (node:internal/modules/cjs/loader:1225:19)
+    at require (node:internal/modules/helpers:177:18)
+
+TARGETED_PASS_SUITE_RETRY=Sun Dec  6 08:52:08 AM UTC 2026
+DONE: E2 files written under /home/lab/reproduction_7098fed/repo/experiments/circular_collateral/results
+{
+  "engine": "python-sim (E2 scenario adapter) vs hardhat-evm (solc 0.8.20)",
+  "tolerance": 0,
+  "masks": 6,
+  "fields_compared": 20,
+  "all_match": true,
+  "mismatches": []
+}
+{
+  "engine": "python-sim vs hardhat-evm",
+  "tolerance": 0,
+  "selected_runs": 30,
+  "all_match": true
+}
+
+> dental-insurance-blockchain@1.0.0 test
+> hardhat test
+
+WARNING: You are currently using Node.js v18.19.1, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+
+
+
+
+  0 passing (0ms)
+
+[2m2026-12-06T08:55:48.789889Z[0m [31mERROR[0m [2mfoundry_compilers::cache[0m[2m:[0m [3merror[0m[2m=[0mmissing field `paths` at line 4 column 1
+[2m2026-12-06T08:55:48.846364Z[0m [31mERROR[0m [2mfoundry_compilers::cache[0m[2m:[0m [3merror[0m[2m=[0mmissing field `paths` at line 4 column 1
+Compiling 36 files with Solc 0.8.20
+Solc 0.8.20 finished in 46.04s
+Compiler run successful!
+
+Ran 4 tests for test/Spike0.t.sol:Spike0Test
+[PASS] test_G1_H0() (gas: 1977231)
+[PASS] test_G2_reserveDrain() (gas: 1277338)
+[PASS] test_G3_fundIsolation() (gas: 4531207)
+[PASS] test_I4_solvencyDeficit() (gas: 1529749)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.58ms (4.45ms CPU time)
+
+Ran 1 test suite in 11.34ms (5.58ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 52.10s
+Compiler run successful!
+
+Ran 1 test for test/Crosscheck30.t.sol:Crosscheck30Test
+[PASS] test_30RunsZeroTolerance() (gas: 247281552)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 45.40ms (44.42ms CPU time)
+
+Ran 1 test suite in 46.72ms (45.40ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 43.27s
+Compiler run successful!
+
+Ran 2 tests for test/E2SevenPlusThree.t.sol:E2SevenPlusThreeTest
+[PASS] test_E2ArithmeticAndP2CollateralIsolation() (gas: 12004054)
+[PASS] test_P3BlocksUnbackedIssuanceAndNormalLoanIsAllowed() (gas: 5395429)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.62ms (6.03ms CPU time)
+
+Ran 1 test suite in 30.92ms (4.62ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+Compiling 4 files with Solc 0.8.20
+Solc 0.8.20 finished in 72.44s
+Compiler run successful!
+
+Ran 3 tests for test/PatchedRegression.t.sol:PatchedRegressionTest
+[PASS] test_P1P2_approvalAndMaturityLiabilities() (gas: 8372126)
+[PASS] test_P1_cashAndFinancedLedgers() (gas: 7649865)
+[PASS] test_P2_receivablePartialRepaymentAndCashLoan() (gas: 8024068)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.42ms (4.18ms CPU time)
+
+Ran 1 test suite in 10.16ms (3.42ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+Compiling 8 files with Solc 0.8.20
+Solc 0.8.20 finished in 83.11s
+Compiler run successful!
+
+Ran 5 tests for test/FundedInterest.t.sol:FundedInterestTest
+[PASS] test_compound30() (gas: 443112)
+[PASS] test_compound365() (gas: 446908)
+[PASS] test_compound3650() (gas: 448268)
+[PASS] test_principalRemainsAvailableWhenOtherFundOwnsIncome() (gas: 723990)
+[PASS] test_reserveInterestSettledFromAssignedIncome() (gas: 422908)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 7.98ms (4.34ms CPU time)
+
+Ran 1 test suite in 19.05ms (7.98ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 70.66s
+Compiler run successful!
+
+Ran 1 test for test/Underwriting.t.sol:UnderwritingTest
+[PASS] test_preregisteredUnderwriting() (gas: 112975679)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 28.84ms (28.57ms CPU time)
+
+Ran 1 test suite in 29.57ms (28.84ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 88.53s
+Compiler run successful!
+
+Ran 1 test for test/RepairGas.t.sol:RepairGasTest
+[PASS] test_repairGas() (gas: 53487874)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 25.89ms (25.25ms CPU time)
+
+Ran 1 test suite in 26.92ms (25.89ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+{
+  "python": {
+    "cell_id": 0,
+    "run_id": 2,
+    "balance": 50299410958,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 0,
+    "run_id": 2,
+    "balance": 50299410958,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 0,
+    "run_id": 3,
+    "balance": 50299690410,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 0,
+    "run_id": 3,
+    "balance": 50299690410,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 0,
+    "run_id": 4,
+    "balance": 50299410958,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 0,
+    "run_id": 4,
+    "balance": 50299410958,
+    "premiums": 300000000,
+    "claims": 1000000,
+    "total_paid": 300000000,
+    "total_claimed": 1000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 1,
+    "run_id": 335,
+    "balance": 50299101368,
+    "premiums": 300000000,
+    "claims": 2000000,
+    "total_paid": 300000000,
+    "total_claimed": 2000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 1,
+    "run_id": 335,
+    "balance": 50299101368,
+    "premiums": 300000000,
+    "claims": 2000000,
+    "total_paid": 300000000,
+    "total_claimed": 2000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 2,
+    "run_id": 667,
+    "balance": 50297690410,
+    "premiums": 300000000,
+    "claims": 3000000,
+    "total_paid": 300000000,
+    "total_claimed": 3000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 2,
+    "run_id": 667,
+    "balance": 50297690410,
+    "premiums": 300000000,
+    "claims": 3000000,
+    "total_paid": 300000000,
+    "total_claimed": 3000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 2,
+    "run_id": 668,
+    "balance": 50297410958,
+    "premiums": 300000000,
+    "claims": 3000000,
+    "total_paid": 300000000,
+    "total_claimed": 3000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 2,
+    "run_id": 668,
+    "balance": 50297410958,
+    "premiums": 300000000,
+    "claims": 3000000,
+    "total_paid": 300000000,
+    "total_claimed": 3000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 3,
+    "run_id": 1001,
+    "balance": 50296410958,
+    "premiums": 300000000,
+    "claims": 4000000,
+    "total_paid": 300000000,
+    "total_claimed": 4000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 3,
+    "run_id": 1001,
+    "balance": 50296410958,
+    "premiums": 300000000,
+    "claims": 4000000,
+    "total_paid": 300000000,
+    "total_claimed": 4000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 3,
+    "run_id": 1002,
+    "balance": 50296690410,
+    "premiums": 300000000,
+    "claims": 4000000,
+    "total_paid": 300000000,
+    "total_claimed": 4000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 3,
+    "run_id": 1002,
+    "balance": 50296690410,
+    "premiums": 300000000,
+    "claims": 4000000,
+    "total_paid": 300000000,
+    "total_claimed": 4000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 4,
+    "run_id": 1334,
+    "balance": 50296101368,
+    "premiums": 300000000,
+    "claims": 5000000,
+    "total_paid": 300000000,
+    "total_claimed": 5000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 4,
+    "run_id": 1334,
+    "balance": 50296101368,
+    "premiums": 300000000,
+    "claims": 5000000,
+    "total_paid": 300000000,
+    "total_claimed": 5000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 4,
+    "run_id": 1336,
+    "balance": 50295410958,
+    "premiums": 300000000,
+    "claims": 5000000,
+    "total_paid": 300000000,
+    "total_claimed": 5000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 4,
+    "run_id": 1336,
+    "balance": 50295410958,
+    "premiums": 300000000,
+    "claims": 5000000,
+    "total_paid": 300000000,
+    "total_claimed": 5000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 5,
+    "run_id": 1666,
+    "balance": 50294690410,
+    "premiums": 300000000,
+    "claims": 6000000,
+    "total_paid": 300000000,
+    "total_claimed": 6000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 5,
+    "run_id": 1666,
+    "balance": 50294690410,
+    "premiums": 300000000,
+    "claims": 6000000,
+    "total_paid": 300000000,
+    "total_claimed": 6000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 5,
+    "run_id": 1667,
+    "balance": 50294410958,
+    "premiums": 300000000,
+    "claims": 6000000,
+    "total_paid": 300000000,
+    "total_claimed": 6000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 5,
+    "run_id": 1667,
+    "balance": 50294410958,
+    "premiums": 300000000,
+    "claims": 6000000,
+    "total_paid": 300000000,
+    "total_claimed": 6000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 6,
+    "run_id": 2000,
+    "balance": 50293410958,
+    "premiums": 300000000,
+    "claims": 7000000,
+    "total_paid": 300000000,
+    "total_claimed": 7000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 6,
+    "run_id": 2000,
+    "balance": 50293410958,
+    "premiums": 300000000,
+    "claims": 7000000,
+    "total_paid": 300000000,
+    "total_claimed": 7000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 6,
+    "run_id": 2001,
+    "balance": 50293690410,
+    "premiums": 300000000,
+    "claims": 7000000,
+    "total_paid": 300000000,
+    "total_claimed": 7000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 6,
+    "run_id": 2001,
+    "balance": 50293690410,
+    "premiums": 300000000,
+    "claims": 7000000,
+    "total_paid": 300000000,
+    "total_claimed": 7000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 7,
+    "run_id": 2333,
+    "balance": 50293101368,
+    "premiums": 300000000,
+    "claims": 8000000,
+    "total_paid": 300000000,
+    "total_claimed": 8000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 7,
+    "run_id": 2333,
+    "balance": 50293101368,
+    "premiums": 300000000,
+    "claims": 8000000,
+    "total_paid": 300000000,
+    "total_claimed": 8000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 8,
+    "run_id": 2665,
+    "balance": 50291690410,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 8,
+    "run_id": 2665,
+    "balance": 50291690410,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 8,
+    "run_id": 2666,
+    "balance": 50291410958,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 8,
+    "run_id": 2666,
+    "balance": 50291410958,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+{
+  "python": {
+    "cell_id": 8,
+    "run_id": 2668,
+    "balance": 50292101368,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 0
+  },
+  "foundry": {
+    "cell_id": 8,
+    "run_id": 2668,
+    "balance": 50292101368,
+    "premiums": 300000000,
+    "claims": 9000000,
+    "total_paid": 300000000,
+    "total_claimed": 9000000,
+    "policy_active": true,
+    "loan_active": false,
+    "loan_amount": 1
+  }
+}
+
+FOUNDRY_CROSSCHECK_FIX=Sun Dec  6 09:04:55 AM UTC 2026
+Error: Compiler run failed:
+Error (7364): Different number of components on the left hand side (6) than on the right hand side (5).
+  --> test/Crosscheck30.t.sol:72:9:
+   |
+72 |         (, uint256 loanAmount, , , , bool loanActive) = ins.policyLoans(pid);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+FOUNDRY_CROSSCHECK_FIX_RETRY=Sun Dec  6 09:05:33 AM UTC 2026
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 45.77s
+Compiler run successful!
+
+Ran 1 test for test/Crosscheck30.t.sol:Crosscheck30Test
+[PASS] test_30RunsZeroTolerance() (gas: 247281732)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 50.08ms (49.61ms CPU time)
+
+Ran 1 test suite in 50.99ms (50.08ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+{
+  "engine": "python-sim vs hardhat-evm",
+  "tolerance": 0,
+  "selected_runs": 30,
+  "all_match": true
+}
+FOUNDRY_CROSSCHECK=PASS
+
+HARDHAT_DIRECT_TEST=Sun Dec  6 09:06:38 AM UTC 2026
+v22.14.0
+10.9.2
+
+> dental-insurance-blockchain@1.0.0 test
+> hardhat test
+
+Downloading compiler 0.8.20
+Warning: Contract code size is 24892 bytes and exceeds 24576 bytes (a limit introduced in Spurious Dragon). This contract may not be deployable on Mainnet. Consider enabling the optimizer (with a low "runs" value!), turning off revert strings, or using libraries.
+  --> contracts/DentalInsurance.sol:13:1:
+   |
+13 | contract DentalInsurance is Ownable, ReentrancyGuard {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Compiled 15 Solidity files successfully (evm target: paris).
+
+
+  AltInvestmentFund — USDC(6 decimals)
+    기존 고정APR 펀드 (회귀 스모크 테스트)
+      ✔ 투자 후 포지션이 정상 생성된다
+      ✔ riskLinked 전용 함수는 고정APR 펀드에 쓸 수 없다
+    신규 리스크연동형 펀드
+      ✔ 일반 invest()로 투자하면 내부적으로 ReinsurancePool 지분을 대신 보유한다
+      ✔ 여러 투자자가 함께 투자하면 지분이 각자 몫대로 정확히 배분된다
+      ✔ 고정 APR 펀드용 withdraw()/previewPosition()은 리스크연동형 펀드에 쓸 수 없다
+      ✔ 락업 경과 전에는 withdrawRiskLinked가 거절된다
+      ✔ 청구로 풀 자산이 줄면(실제 재보험 리스크), 락업 해제 후 인출액도 함께 준다
+      ✔ earlyWithdrawRiskLinked는 락업 전에도 가능하고 추가 페널티가 적용된다
+
+  AltInvestmentFund — KRW(0 decimals)
+    기존 고정APR 펀드 (회귀 스모크 테스트)
+      ✔ 투자 후 포지션이 정상 생성된다
+      ✔ riskLinked 전용 함수는 고정APR 펀드에 쓸 수 없다
+    신규 리스크연동형 펀드
+      ✔ 일반 invest()로 투자하면 내부적으로 ReinsurancePool 지분을 대신 보유한다
+      ✔ 여러 투자자가 함께 투자하면 지분이 각자 몫대로 정확히 배분된다
+      ✔ 고정 APR 펀드용 withdraw()/previewPosition()은 리스크연동형 펀드에 쓸 수 없다
+      ✔ 락업 경과 전에는 withdrawRiskLinked가 거절된다
+      ✔ 청구로 풀 자산이 줄면(실제 재보험 리스크), 락업 해제 후 인출액도 함께 준다
+      ✔ earlyWithdrawRiskLinked는 락업 전에도 가능하고 추가 페널티가 적용된다
+
+  DentalInsurance — USDC(6 decimals)
+    배포
+      ✔ stablecoin·owner가 올바르게 설정된다
+      ✔ 준비금이 depositFunds로 반영된다
+    createPolicy
+      ✔ 관리자가 증권을 생성하면 PolicyCreated가 발생하고 조회 가능하다
+      ✔ 관리자가 아니면 revert된다
+      ✔ 만기일이 과거면 revert된다
+      ✔ 환급율이 100 초과면 revert된다
+    submitApplication — 자동 심사
+      ✔ 담보 2개(autoApproveCoverageCount) 선택 시 즉시 자동승인되고 증권이 생성된다
+      ✔ 담보 7개(maxCoverageCount, 전체선택) 선택 시 즉시 자동거절된다
+      ✔ 담보 1개 또는 3~6개는 관리자 심사 대기(Pending)로 남는다 (48ms)
+      ✔ 만 18세 미만이면 담보 개수와 무관하게 즉시 거절된다
+      ✔ 만 75세 초과면 즉시 거절된다
+      ✔ 최소 월보험료 미달이면 즉시 거절된다
+      ✔ 1인 활성 증권 한도(기본 3개) 초과 시 즉시 거절된다 (43ms)
+    approveApplication / rejectApplication (관리자 수동 심사)
+      ✔ 관리자가 승인하면 증권이 생성되고 상태가 Approved로 바뀐다
+      ✔ 관리자가 거절하면 사유가 기록된다
+      ✔ 관리자가 아니면 승인/거절 모두 revert된다
+      ✔ Pending이 아닌 청약은 승인/거절이 revert된다
+    payPremium
+      ✔ 정상 납입 시 totalPaid·nextDueTime이 갱신되고 이벤트가 발생한다
+      ✔ 본인 증권이 아니면 revert된다
+      ✔ approve 없이 납입하면 revert된다
+      ✔ 비활성화된 증권은 납입이 revert된다
+    청구 제출 및 처리
+      ✔ 납입 이력이 없으면 청구가 revert된다
+      ✔ 보장한도를 초과하는 청구는 revert된다
+      ✔ 오라클 모드 OFF면 소액 청구도 Pending으로 남는다
+      ✔ 오라클 모드 ON + 보장한도 20% 이하 청구는 제출과 동시에 자동 지급된다 (45ms)
+      ✔ 보장한도 20% 초과 청구는 오라클 모드 ON이어도 항상 Pending(수동심사)으로 남는다
+      ✔ 관리자 승인→지급 흐름이 정상 동작한다 (49ms)
+      ✔ 관리자 거절 시 사유가 기록되고 지급되지 않는다
+      ✔ Pending이 아닌 청구는 승인/거절이 revert된다 (45ms)
+      ✔ 승인되지 않은 청구는 지급이 revert된다
+      ✔ 동시에 제출된 두 청구가 합쳐서 보장한도를 넘으면 나중 지급이 revert된다
+    오라클 검증(oracleVerifyAndProcess)
+      ✔ 오라클 미설정 상태면 revert된다
+      ✔ 오라클 주소가 아니면 revert된다
+      ✔ 승인 검증 시 즉시 지급되고, 거절 검증 시 사유가 기록된다
+      ✔ 보장한도 20% 초과 청구는 오라클이 처리할 수 없다(revert)
+    약관대출
+      ✔ 최대 대출한도는 (totalPaid × 환급율%) × 80%다
+      ✔ 한도 초과 대출 신청은 revert된다
+      ✔ 정상 대출 시 잔액이 이전되고 PolicyLoanTaken이 발생한다
+      ✔ 미상환 대출이 있으면 추가 대출이 revert된다
+      ✔ 전액 상환 시 원금+이자가 정확히 계산되고 대출이 종료된다 (39ms)
+      ✔ 부분상환은 이자를 먼저 충당하고 나머지를 원금에서 차감한다
+    만기환급(processMaturityRefund)
+      ✔ 만기 도달 전에는 revert된다
+      ✔ 만기 도달 후 정상 지급되고 증권이 비활성화된다 (38ms)
+      ✔ 미상환 대출이 있으면 환급액에서 원리금을 차감한다 (41ms)
+      ✔ 이미 지급된 증권은 다시 지급 요청 시 revert된다
+    관리자 설정
+      ✔ 이자율을 30% 초과로 설정하면 revert된다
+      ✔ deactivatePolicy 후 조회 시 active=false다
+      ✔ 피보험자 본인이 정해진 옵션 중에서 납입주기를 변경할 수 있다
+      ✔ 정해지지 않은 납입주기 값은 revert된다
+    getStats
+      ✔ 납입·지급 통계가 누적 합산된다
+    유연납입 — autoCoverArrearsWithLoan
+      ✔ 생성 시 flexiblePayment=true가 그대로 저장된다
+      ✔ setFlexiblePayment로 기존 증권도 소급 토글할 수 있다
+      ✔ 연체 상태에서 호출하면 대출로 대환되고 납입이 갱신된다
+      ✔ flexiblePayment가 꺼져 있으면 revert된다
+      ✔ 아직 납입 기한 전이면 revert된다
+      ✔ 이미 활성 대출이 있으면 revert된다
+    웰니스 — applyWellnessAdjustment
+      ✔ ±20% 범위 내 조정은 성공하고 이벤트가 발생한다
+      ✔ 범위를 벗어나면 revert된다
+      ✔ 오라클이 아니면 revert된다
+    재보험풀 ceding
+      ✔ 보험료 수취 시 설정된 비율만큼 풀로 이체된다
+      ✔ 풀 미설정이면 ceding이 발생하지 않는다
+      ✔ 30% 초과 설정은 revert된다
+
+  DentalInsurance — KRW(0 decimals)
+    배포
+      ✔ stablecoin·owner가 올바르게 설정된다
+      ✔ 준비금이 depositFunds로 반영된다
+    createPolicy
+      ✔ 관리자가 증권을 생성하면 PolicyCreated가 발생하고 조회 가능하다
+      ✔ 관리자가 아니면 revert된다
+      ✔ 만기일이 과거면 revert된다
+      ✔ 환급율이 100 초과면 revert된다
+    submitApplication — 자동 심사
+      ✔ 담보 2개(autoApproveCoverageCount) 선택 시 즉시 자동승인되고 증권이 생성된다
+      ✔ 담보 7개(maxCoverageCount, 전체선택) 선택 시 즉시 자동거절된다
+      ✔ 담보 1개 또는 3~6개는 관리자 심사 대기(Pending)로 남는다 (42ms)
+      ✔ 만 18세 미만이면 담보 개수와 무관하게 즉시 거절된다
+      ✔ 만 75세 초과면 즉시 거절된다
+      ✔ 최소 월보험료 미달이면 즉시 거절된다
+      ✔ 1인 활성 증권 한도(기본 3개) 초과 시 즉시 거절된다
+    approveApplication / rejectApplication (관리자 수동 심사)
+      ✔ 관리자가 승인하면 증권이 생성되고 상태가 Approved로 바뀐다
+      ✔ 관리자가 거절하면 사유가 기록된다
+      ✔ 관리자가 아니면 승인/거절 모두 revert된다
+      ✔ Pending이 아닌 청약은 승인/거절이 revert된다
+    payPremium
+      ✔ 정상 납입 시 totalPaid·nextDueTime이 갱신되고 이벤트가 발생한다
+      ✔ 본인 증권이 아니면 revert된다
+      ✔ approve 없이 납입하면 revert된다
+      ✔ 비활성화된 증권은 납입이 revert된다
+    청구 제출 및 처리
+      ✔ 납입 이력이 없으면 청구가 revert된다
+      ✔ 보장한도를 초과하는 청구는 revert된다
+      ✔ 오라클 모드 OFF면 소액 청구도 Pending으로 남는다
+      ✔ 오라클 모드 ON + 보장한도 20% 이하 청구는 제출과 동시에 자동 지급된다
+      ✔ 보장한도 20% 초과 청구는 오라클 모드 ON이어도 항상 Pending(수동심사)으로 남는다
+      ✔ 관리자 승인→지급 흐름이 정상 동작한다 (46ms)
+      ✔ 관리자 거절 시 사유가 기록되고 지급되지 않는다
+      ✔ Pending이 아닌 청구는 승인/거절이 revert된다
+      ✔ 승인되지 않은 청구는 지급이 revert된다
+      ✔ 동시에 제출된 두 청구가 합쳐서 보장한도를 넘으면 나중 지급이 revert된다 (49ms)
+    오라클 검증(oracleVerifyAndProcess)
+      ✔ 오라클 미설정 상태면 revert된다
+      ✔ 오라클 주소가 아니면 revert된다
+      ✔ 승인 검증 시 즉시 지급되고, 거절 검증 시 사유가 기록된다 (65ms)
+      ✔ 보장한도 20% 초과 청구는 오라클이 처리할 수 없다(revert)
+    약관대출
+      ✔ 최대 대출한도는 (totalPaid × 환급율%) × 80%다
+      ✔ 한도 초과 대출 신청은 revert된다
+      ✔ 정상 대출 시 잔액이 이전되고 PolicyLoanTaken이 발생한다
+      ✔ 미상환 대출이 있으면 추가 대출이 revert된다
+      ✔ 전액 상환 시 원금+이자가 정확히 계산되고 대출이 종료된다 (38ms)
+      ✔ 부분상환은 이자를 먼저 충당하고 나머지를 원금에서 차감한다 (48ms)
+    만기환급(processMaturityRefund)
+      ✔ 만기 도달 전에는 revert된다
+      ✔ 만기 도달 후 정상 지급되고 증권이 비활성화된다
+      ✔ 미상환 대출이 있으면 환급액에서 원리금을 차감한다
+      ✔ 이미 지급된 증권은 다시 지급 요청 시 revert된다
+    관리자 설정
+      ✔ 이자율을 30% 초과로 설정하면 revert된다
+      ✔ deactivatePolicy 후 조회 시 active=false다
+      ✔ 피보험자 본인이 정해진 옵션 중에서 납입주기를 변경할 수 있다
+      ✔ 정해지지 않은 납입주기 값은 revert된다
+    getStats
+      ✔ 납입·지급 통계가 누적 합산된다
+    유연납입 — autoCoverArrearsWithLoan
+      ✔ 생성 시 flexiblePayment=true가 그대로 저장된다
+      ✔ setFlexiblePayment로 기존 증권도 소급 토글할 수 있다
+      ✔ 연체 상태에서 호출하면 대출로 대환되고 납입이 갱신된다
+      ✔ flexiblePayment가 꺼져 있으면 revert된다
+      ✔ 아직 납입 기한 전이면 revert된다
+      ✔ 이미 활성 대출이 있으면 revert된다
+    웰니스 — applyWellnessAdjustment
+      ✔ ±20% 범위 내 조정은 성공하고 이벤트가 발생한다
+      ✔ 범위를 벗어나면 revert된다
+      ✔ 오라클이 아니면 revert된다
+    재보험풀 ceding
+      ✔ 보험료 수취 시 설정된 비율만큼 풀로 이체된다 (39ms)
+      ✔ 풀 미설정이면 ceding이 발생하지 않는다
+      ✔ 30% 초과 설정은 revert된다
+
+  ParametricInsurance — USDC(6 decimals)
+    ✔ 상품을 추가하면 ProductAdded가 발생하고 조회 가능하다
+    ✔ 커버리지 구매 시 보험료가 이체되고 CoveragePurchased가 발생한다
+    ✔ 비활성 상품은 구매가 revert된다
+    ✔ 관측값이 임계치 이상이면 즉시 트리거·지급된다
+    ✔ 관측값이 임계치 미만이면 Active 상태를 유지하고 재관측 가능하다
+    ✔ 만료 후 관측하면 지급 없이 Expired로 종료된다
+    ✔ 이미 확정된(Resolved) 커버리지는 재호출이 revert된다
+    ✔ 오라클이 아니면 resolveCoverage가 revert된다
+    ✔ 관리자가 아니면 상품 추가가 revert된다
+
+  ParametricInsurance — KRW(0 decimals)
+    ✔ 상품을 추가하면 ProductAdded가 발생하고 조회 가능하다
+    ✔ 커버리지 구매 시 보험료가 이체되고 CoveragePurchased가 발생한다
+    ✔ 비활성 상품은 구매가 revert된다
+    ✔ 관측값이 임계치 이상이면 즉시 트리거·지급된다
+    ✔ 관측값이 임계치 미만이면 Active 상태를 유지하고 재관측 가능하다
+    ✔ 만료 후 관측하면 지급 없이 Expired로 종료된다
+    ✔ 이미 확정된(Resolved) 커버리지는 재호출이 revert된다
+    ✔ 오라클이 아니면 resolveCoverage가 revert된다
+    ✔ 관리자가 아니면 상품 추가가 revert된다
+
+  ReinsurancePool — USDC(6 decimals)
+    ✔ 최초 예치자는 1:1로 지분을 받는다
+    ✔ 프리미엄 유입(직접 이체)으로 자산이 늘면 이후 예치자는 더 적은 지분을 받는다
+    ✔ 인출 시 지분 비율만큼 자산을 돌려받는다
+    ✔ 보유 지분보다 많은 인출은 revert된다
+    ✔ 관리자만 drawForClaim을 호출할 수 있고, 호출 시 자산이 관리자에게 이체된다
+    ✔ 풀 잔액을 초과하는 drawForClaim은 revert된다
+    ✔ previewShareValue/getPoolStats가 정확한 값을 반환한다
+
+  ReinsurancePool — KRW(0 decimals)
+    ✔ 최초 예치자는 1:1로 지분을 받는다
+    ✔ 프리미엄 유입(직접 이체)으로 자산이 늘면 이후 예치자는 더 적은 지분을 받는다
+    ✔ 인출 시 지분 비율만큼 자산을 돌려받는다
+    ✔ 보유 지분보다 많은 인출은 revert된다
+    ✔ 관리자만 drawForClaim을 호출할 수 있고, 호출 시 자산이 관리자에게 이체된다
+    ✔ 풀 잔액을 초과하는 drawForClaim은 revert된다
+    ✔ previewShareValue/getPoolStats가 정확한 값을 반환한다
+
+  ReserveFund
+    depositReserve
+      ✔ 최초 예치 시 계좌가 생성되고 원금이 반영된다
+      ✔ 0원 예치는 revert된다
+      ✔ 여러 번 예치하면 누적된다
+      ✔ 새 예치자는 보유자 목록(getAllHolders)에 추가된다
+    일 복리 이자 적립
+      ✔ previewBalance가 _compound 공식과 동일하게 계산된다 (10일 경과)
+      ✔ 인출 시 경과 이자가 먼저 원금에 반영된 뒤 차감된다
+      ✔ 시간이 지나지 않으면 이자가 붙지 않는다
+    파우셋 1회 상한(10,000 USDC)을 넘는 이자 처리
+      ✔ 오래 방치돼 누적 이자가 파우셋 상한을 넘어도 청크 처리로 revert 없이 정상 적립된다 (95ms)
+    withdrawReserve
+      ✔ 계좌가 없으면 revert된다
+      ✔ 원금을 초과하는 인출은 revert된다
+      ✔ 0원 인출은 revert된다
+      ✔ 전액 인출 후 원금은 0이 된다
+    복수 계좌
+      ✔ 서로 다른 계정의 이자는 독립적으로 계산된다
+
+
+  185 passing (14s)
+
+HARDHAT_DIRECT_TEST=PASS
+
+FINAL_ASSERTIONS_NODE22=Sun Dec  6 09:08:03 AM UTC 2026
+DONE: E2 files written under /home/lab/reproduction_7098fed/repo/experiments/circular_collateral/results
+{
+  "engine": "python-sim (E2 scenario adapter) vs hardhat-evm (solc 0.8.20)",
+  "tolerance": 0,
+  "masks": 6,
+  "fields_compared": 20,
+  "all_match": true,
+  "mismatches": []
+}
+{
+  "engine": "python-sim vs hardhat-evm",
+  "tolerance": 0,
+  "selected_runs": 30,
+  "all_match": true
+}
+{
+  "engine": "python-sim vs hardhat-evm",
+  "tolerance": 0,
+  "selected_runs": 30,
+  "all_match": true
+}
+ASSERTIONS=PASS
+b5f53805e5c93c363d51658dd6c8dc0236135aa9f4485b19ae399cbbcc47caaa  experiments/circular_collateral/results/stats/descriptives.json
+20ac14a0d436b5bbf6d4d6f8f36bc80bb9feac4de8cb755e37f1caee3b51cd34  experiments/circular_collateral/results/e2_summary.json
+0dfd5643d0df5a61fbaa6ce8b0d9782ed0df2e8ad63410005ed0d0905c8765da  experiments/circular_collateral/results/e2_7plus3_python.json
+67f0916852d359040bdd56e75ebd4cd609a8672439d2e1edcd1c7eb777781068  experiments/circular_collateral/results/e2_7plus3_evm.json
+68252f37391ebd421390bf6e3640018ed759cd4be2f6a5de5d09fb59d50f067d  experiments/circular_collateral/results/e2_7plus3_crosscheck.json
+7ccf1362c904e3353157e765cf5d4b84ad135034678ac7e723bc83d76bef5425  experiments/circular_collateral/results/mc/crosscheck30_python.json
+a582da0659c0a251862919d6be5bfd01419cb4b984664593e5ca7d9c33262b96  experiments/circular_collateral/results/mc/crosscheck30_hardhat.json
+2a19f8739b1afdb4d19b1f16a373994ab2650457cb08af6746a7060e912f2098  experiments/circular_collateral/results/mc/crosscheck30_foundry.json
+INDEPENDENT_REPRODUCTION=PASS
+

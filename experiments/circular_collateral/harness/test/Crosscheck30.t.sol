@@ -69,7 +69,7 @@ contract Crosscheck30Test is Test {
         uint256 claim = (cell + 1) * DEC;
         vm.prank(PATIENT); ins.submitClaim(pid, claim, "D", "");
 
-        (uint256 loanAmount, , , , bool loanActive) = ins.policyLoans(pid);
+        (, uint256 loanAmount, , , bool loanActive) = ins.policyLoans(pid);
         string memory row = string.concat(
             '{"cell_id":', vm.toString(cell),
             ',"run_id":', vm.toString(runId),

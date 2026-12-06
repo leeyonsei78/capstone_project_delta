@@ -6,6 +6,8 @@
 
 On-chain insurance can appear solvent while its accounting state records obligations or revenue that are not supported by token flows. We study this failure mode in a Solidity dental-insurance prototype using five executable invariants: cash conservation, revenue authenticity, non-circular collateral, solvency headroom, and fund separation. E1 replays 3,000 seeded Python simulations of 50 policies over 36 months and supplements them with Foundry tests and a deterministic Hardhat-EVM probe. In the B0 baseline, the revenue-authenticity invariant fails in every run, the non-circular-collateral invariant fails in 89.3% of runs, and the solvency and fund-separation invariants each fail in 100% of runs. The median first failures are month 3 for revenue authenticity, month 9 for collateral, month 1 for solvency, and month 2 for fund separation. We then add E2, a separate Korean-won case corresponding to 84 months of direct payments followed by 36 months of premium financing at KRW 1,003,420 per month. The premium principal financed in the second phase is KRW 36,123,120, which is 42.857143% of the direct-payment total. In E2, B0 books KRW 120,410,400 although only KRW 84,287,280 entered as premiums and inflates the collateral-derived loan headroom by KRW 20,228,948. P1+P2 restores cash-only revenue and collateral accounting; P3 rejects the unbacked new-issuance path. A separate post-underwriting control shows that the repaired variants accept a cash-funded policy loan in all 5/5 tested masks. Python and a dedicated Solidity E2 ledger adapter match at zero tolerance for 6 masks and 20 fields. These results support invariant-first accounting interfaces, while the study remains limited by a single prototype, synthetic behavior, a separate aggregate E2 adapter, excluded reinsurance reconciliation, and Hardhat substitution for the EVM cross-check.
 
+As a post hoc robustness supplement, a 108-cell grid over direct-payment duration, financed duration, and simple-interest rate preserves the monotonic B0 inflation pattern, the P2 50% boundary, and the normal-loan acceptance boundary.
+
 **Keywords:** smart-contract insurance; invariant testing; premium financing; circular collateral; solvency; reproducibility; policy loans
 
 ## 1. Introduction
@@ -130,6 +132,14 @@ The normal-loan control makes that distinction explicit. After 84 direct cash pa
 
 The E2 result contains a monthly CSV, an acceptance CSV, Python JSON, an EVM JSON, a zero-tolerance cross-check JSON, and a ledger figure. All six masks and all 20 compared fields match exactly [N42--N44]. The result is deterministic and does not use E1's Monte Carlo seed.
 
+As an independent environment check, we repeated the core workflow in a clean Ubuntu VM clone at commit `7098fed642c5a9db6fc02419c7d14ea76659dfce`, without overwriting the Windows results. The 3,000-run E1 summary reproduced the B0 rates and payment-failure rate; the E2 six-mask cross-check and the selected 30-run probe matched at zero tolerance in Hardhat, and the 30-run probe also matched in Foundry. Direct Hardhat regression tests reported 185 passing tests under Node 22.14.0. This is an environment-reproduction check, not a new preregistered experiment; the complete transcript and SHA-256 list are stored under `results/reproduction_ubuntu/` [N61--N64].
+
+### 6.4 Structural sensitivity and boundary controls
+
+To test whether the 7+3 result is a single-point arithmetic artifact, we ran a separate post hoc grid with 6 direct-payment durations, 6 financed durations, and 3 simple-interest rates, for 108 deterministic cells [N53]. The main 84+36-month, 375-bps cell reproduces the primary E2 B0 books and collateral-inflation values exactly [N59]. Across the grid, B0 collateral inflation is non-decreasing as financed duration increases, P2 rejection equals the amount above its 50%-of-cash cap, and changing the interest rate changes settlement interest but not principal-based collateral inflation [N54--N56].
+
+The E2 case lies below the P2 boundary: with 84 direct months, the cap is 42 financed months, so the 36-month case accepts all 36 financed instalments. A deliberately stronger 84+60-month cell accepts 42 financed months and rejects 18, exposing the boundary rather than selecting only a favorable point [N60]. The separate Python normal-loan boundary table labels five repaired masks and evaluates 20 in-range requests; all 20 are accepted. Five requests just above the cash-only maximum are all rejected [N57--N58]. This is a falsification-style control against the claim that the repair simply disables all policy loans.
+
 ## 7. Discussion
 
 The combined evidence suggests four implementation rules.
@@ -152,7 +162,11 @@ The second limitation is model scope. Reinsurance settlement and recovery receiv
 
 The third limitation is E2 representation. The original E1 contract has one active policy-loan record, whereas the commercial 7+3 story describes 36 financed instalments. E2 therefore uses a separate aggregate ledger adapter. Its exact Python/EVM agreement validates the adapter, not an unmodified production deployment of 36 concurrent loans.
 
-The fourth limitation is EVM coverage. The E2 cross-check uses Hardhat EVM with solc 0.8.20 because the archived cross-check policy records Hardhat as the replacement engine for this Windows session. Foundry runs the E2 regression tests separately, but the E2 JSON cross-check is not a 3,000-trajectory on-chain replay. The E1 selected probe has the same limitation.
+The fourth limitation is supplementary-experiment status. The 108-cell sensitivity and boundary control were added after the E1 preregistration and are explicitly labeled post hoc. They test structural robustness and repair specificity, not an independent estimate of consumer incidence.
+
+The fifth limitation is EVM coverage. The E2 cross-check uses Hardhat EVM with solc 0.8.20 because the archived cross-check policy records Hardhat as the replacement engine for this Windows session. Foundry runs the E2 regression tests separately, but the E2 JSON cross-check is not a 3,000-trajectory on-chain replay. The E1 selected probe has the same limitation.
+
+The independent VM reproduction improves evidence about environment dependence but does not remove two operational caveats: the archived `run_all.sh` required execution-time CRLF normalization, and the clean commit needed a VM-only dependency manifest because the harness package manifest was not versioned. Neither workaround changed the source contract or preregistered parameters.
 
 Finally, the simple-interest calculation treats the financed principal as one aggregate three-year term of 1,095 days. The monthly event timeline remains a 30-day schedule. Different contractual interest accrual conventions would change interest, but not the premium-principal ratio of 42.857143%.
 
@@ -182,6 +196,12 @@ python experiments/circular_collateral/simulator/e2_7plus3.py --compare
 ```
 
 `paper/numbers.csv` maps manuscript claims to exact JSON/CSV fields and reproduction commands.
+
+The independent Ubuntu transcript, result snapshots, and final SHA-256 list are in:
+
+```text
+experiments/circular_collateral/results/reproduction_ubuntu/
+```
 
 ## References
 
