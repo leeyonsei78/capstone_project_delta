@@ -3,22 +3,24 @@
 
 Checks performed (printed as PASS/FAIL lines):
 - manuscript_CompEcon.docx: 7 tables, 4 embedded figures, abstract 150-250 words,
-  4-6 keywords, 34 alphabetized APA-style references with DOI links matching
-  references_compecon.csv, author-year citations consistent with the reference
-  list, anonymized text and metadata (no author/ORCID/email/GitHub handle);
+  4-6 keywords, JEL classification, 39 alphabetized APA-style references with DOI
+  links matching references_compecon.csv, author-year citations consistent with
+  the reference list, anonymized text and metadata (no author/ORCID/email/GitHub
+  handle, no former affiliation names);
 - references have italic journal/book titles; tables have no vertical rules or
   cell shading;
 - title_page_CompEcon.docx contains the author details, repository URL, snapshot
-  commit, and the journal name;
+  commit, JEL codes, and the journal name;
 - COVER_LETTER_CompEcon.docx states Computational Economics scope fit, the
-  subscription ($0 APC) option, and does not mention a prior journal or rejection;
+  Editor-in-Chief's stated standards, the subscription ($0 APC) option, and does
+  not mention a prior journal or rejection;
 - figures/Fig1.png-Fig4.png are 300 dpi, at least 1063 px wide, and byte-identical
   to the corresponding archived figures in paper/ecra/figures/;
 - measured numeric tokens and all table lines are unchanged relative to the
-  academic-tone polished ECRA source (paper/ecra/draft_ecra.md).
+  academic-tone polished source manuscript (paper/ecra/draft_ecra.md).
 
 Usage:
-    python3 paper/alt_computational_economics/verify_compecon_package.py
+    python3 paper/computational_economics/verify_compecon_package.py
 """
 from __future__ import annotations
 
@@ -63,6 +65,13 @@ def docx_text(path: Path) -> str:
     return "\n".join(parts)
 
 
+def first_surname(authors: str) -> str:
+    parts = authors.split(";")[0].split()
+    if len(parts) >= 2 and parts[-2] == "Mussoi":
+        return "Mussoi Almeida"
+    return parts[-1]
+
+
 def main() -> int:
     ms = HERE / "manuscript_CompEcon.docx"
     tp = HERE / "title_page_CompEcon.docx"
@@ -86,6 +95,10 @@ def main() -> int:
     check(4 <= len(kws) <= 6, "keywords in 4..6", f"{len(kws)}: {kw_line}")
     check(all(" and " not in k.lower() and " of " not in k.lower() for k in kws),
           "keywords avoid 'and'/'of'")
+    kw_idx_jel = next((i for i, p in enumerate(paragraphs) if p.startswith("JEL Classification:")), None)
+    check(kw_idx_jel == kw_idx + 1, "JEL Classification line follows Keywords")
+    jel_line = paragraphs[kw_idx_jel].split(":", 1)[1].strip() if kw_idx_jel is not None else ""
+    check(jel_line == "C52, C63, G22, G32", "JEL classification codes present", jel_line)
 
     # 2. References: count, DOI identity, alphabetical order, italic titles
     ref_paras = []
@@ -101,8 +114,8 @@ def main() -> int:
         if in_refs and t:
             ref_paras.append(t)
             ref_runs_italic += sum(1 for r in p.runs if r.italic and r.text.strip())
-    check(len(ref_paras) == 34, "reference count == 34", str(len(ref_paras)))
-    check(ref_runs_italic >= 34, "reference titles include italic runs", str(ref_runs_italic))
+    check(len(ref_paras) == 39, "reference count == 39", str(len(ref_paras)))
+    check(ref_runs_italic >= 39, "reference titles include italic runs", str(ref_runs_italic))
 
     with refs_csv.open(encoding="utf-8") as f:
         ref_rows = list(csv.DictReader(f))
@@ -112,10 +125,10 @@ def main() -> int:
         m = re.search(r"https://doi\.org/(\S+)", p)
         got_dois.append(m.group(1).rstrip(".") if m else "")
     check(got_dois == expected_dois, "reference DOIs and order match references_compecon.csv")
-    check(len(set(d.lower() for d in got_dois)) == 34, "34 distinct DOIs")
+    check(len(set(d.lower() for d in got_dois)) == 39, "39 distinct DOIs")
 
     def sort_key(r):
-        return r["authors"].split(";")[0].split()[-1].lower().replace("ü", "u")
+        return first_surname(r["authors"]).lower().replace("ü", "u")
 
     csv_sorted = [r["doi"] for r in sorted(ref_rows, key=sort_key)]
     check(csv_sorted == expected_dois, "reference list alphabetized by first-author surname")
@@ -126,7 +139,7 @@ def main() -> int:
           "no numeric bracket citations remain")
     missing_cites = []
     for r in ref_rows:
-        surname = r["authors"].split(";")[0].split()[-1]
+        surname = first_surname(r["authors"])
         year = r["year"]
         pattern = re.escape(surname) + r"[^\n]{0,80}?" + year
         if not re.search(pattern, body_text):
@@ -137,7 +150,8 @@ def main() -> int:
     # 4. Anonymization (text + zip parts + core properties)
     forbidden = ["leeyonsei78", "Jongjae", "0009-0001-2693-1482", "privat@naver.com",
                  "capstone_project_delta", "5b703822a146de27240cef2b1065d02c84fa5d15",
-                 "Yonsei", "Electronic Commerce Research", "ECRA"]
+                 "Yonsei", "연세", "정보대학원", "라이나", "LINA Life",
+                 "Electronic Commerce Research", "ECRA"]
     with zipfile.ZipFile(ms) as z:
         xml_blob = "\n".join(
             z.read(name).decode("utf-8", errors="ignore")
@@ -148,6 +162,10 @@ def main() -> int:
     cp = doc.core_properties
     check((cp.author or "") == "" and (cp.last_modified_by or "") == "",
           "manuscript core properties author empty", f"author={cp.author!r}")
+    affil = ["연세", "정보대학원", "라이나", "Yonsei", "LINA Life"]
+    all_text = text + "\n" + docx_text(tp) + "\n" + docx_text(cl)
+    affil_hits = [a for a in affil if a in all_text]
+    check(not affil_hits, "no former affiliation (Yonsei/graduate school/LINA) in package", str(affil_hits))
 
     # 5. Table rule compliance: no vertical borders, no shading
     with zipfile.ZipFile(ms) as z:
@@ -162,6 +180,7 @@ def main() -> int:
     for needle in ["Jongjae Lee", "ORCID: https://orcid.org/0009-0001-2693-1482",
                    "privat@naver.com", "https://github.com/leeyonsei78/capstone_project_delta",
                    "Competing Interests", "Computational Economics",
+                   "paper/computational_economics/", "C52, C63, G22, G32",
                    "5b703822a146de27240cef2b1065d02c84fa5d15"]:
         check(needle in tp_text, f"title page contains {needle[:48]}")
     check("Simulation-Based Verification of Accounting-Integrity Invariants" in tp_text,
@@ -172,6 +191,8 @@ def main() -> int:
     check("Computational Economics" in cl_text, "cover letter names Computational Economics")
     check("I request publication under the standard subscription model ($0 APC)" in cl_text,
           "cover letter states subscription ($0 APC) request verbatim")
+    check("Lilia Maliar" in cl_text, "cover letter cites Editor-in-Chief's stated standards")
+    check("C52, C63, G22, and G32" in cl_text, "cover letter lists JEL classification codes")
     check("double-anonymous" in cl_text, "cover letter notes double-anonymous format")
     banned = ["Electronic Commerce Research and Applications", "ECRA", "reject", "rejected",
               "rejection", "previous journal", "prior journal"]

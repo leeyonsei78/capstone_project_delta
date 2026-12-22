@@ -6,6 +6,8 @@ On-chain insurance contracts can appear solvent while their accounting state rec
 
 **Keywords:** computational finance; smart-contract insurance; invariant testing; Monte Carlo simulation; premium financing; circular collateral
 
+**JEL Classification:** C52, C63, G22, G32
+
 ## 1. Introduction
 
 Computational economics increasingly treats financial contracts and markets as explicit computational systems that can be simulated, stress-tested, and verified before deployment. Smart-contract-based insurance is a clear instance: an insurance policy implemented as a token ledger combines three kinds of state that conventional accounting usually separates—cash movements, contractual entitlements, and underwriting measurements—inside one executable state machine. This compression of accounting into contract state is convenient, but it creates a dangerous reference cycle when a financed premium is treated as collected revenue and the resulting cumulative premium is reused as collateral. A contract can therefore increase a policy's apparent paid premium without receiving tokens, then authorize a larger cash loan against the inflated figure. Monte Carlo and agent-based simulation methods are established tools for analyzing such financial dynamics (Glasserman, 2003; Tesfatsion, 2006; LeBaron & Tesfatsion, 2008), and prior work has catalogued smart-contract attack classes (Atzei et al., 2017) and analyzed composability and lending risks in decentralized finance (Werner et al., 2022; Qin et al., 2021). Yet the accounting interaction between premium financing and policy-loan collateral in on-chain insurance remains a distinct mechanism-level problem that calls for executable rather than purely descriptive analysis.
@@ -63,11 +65,11 @@ Formal methods offer stronger guarantees when properties can be stated over a fo
 
 ### 3.3 Decentralized finance, collateral, and accounting risk
 
-Decentralized finance (DeFi) research has examined the mechanics and risks of over-collateralized lending, liquidation, and composability (Werner et al., 2022). Zhou et al. (2023) systematize DeFi attacks and their enabling factors, and Capponi et al. (2023) analyze DeFi protocols, risks, and governance. Flash-loan studies show how atomic borrowing and repayment can be used to manipulate on-chain state (Qin et al., 2021), and Darlin et al. (2022) analyze stability risks associated with debt-financed collateral in the DeFi ecosystem. At the portfolio level, Melnikov et al. (2025) conduct a DeFi risk assessment of a MakerDAO loan portfolio. Our threat model differs from these protocol- and portfolio-level analyses: the object is a premium-financing receivable in an insurance contract, where a contractual obligation is booked as cumulative premium paid and then reused as the collateral basis for a policy loan. We study this self-reference through invariant violations and repair gates rather than market-level liquidation dynamics.
+Decentralized finance (DeFi) research has examined the mechanics and risks of over-collateralized lending, liquidation, and composability (Werner et al., 2022). Zhou et al. (2023) systematize DeFi attacks and their enabling factors, and Capponi et al. (2023) analyze DeFi protocols, risks, and governance. Flash-loan studies show how atomic borrowing and repayment can be used to manipulate on-chain state (Qin et al., 2021), and Darlin et al. (2022) analyze stability risks associated with debt-financed collateral in the DeFi ecosystem. At the portfolio level, Melnikov et al. (2025) conduct a DeFi risk assessment of a MakerDAO loan portfolio. Computational studies in this journal have also modelled cryptocurrency exchange dynamics with agent-based learning agents (Mansurov et al., 2024), compared risk forecasts for constant-product market makers (Mussoi Almeida et al., 2025), back-tested concentrated-liquidity provision on Ethereum (Luo et al., 2025), and derived optimal Ethereum transaction-timing strategies under fee-market rules (Son et al., 2025). These studies evaluate market-level returns, risk forecasts, or transaction fees; our threat model differs from them: the object is a premium-financing receivable in an insurance contract, where a contractual obligation is booked as cumulative premium paid and then reused as the collateral basis for a policy loan. We study this self-reference through invariant violations and repair gates rather than market-level liquidation dynamics.
 
 ### 3.4 On-chain insurance and solvency
 
-A growing literature examines blockchain-based insurance mechanisms. Dutta et al. (2023) propose a smart-contract-based parametric solution for transport and logistics insurance, Wang et al. (2023) design blockchain-enhanced smart contracts for insurance claims processing, and Feng (2023) discusses DeFi insurance models. Goffard and Loisel (2025) introduce a blockchain-based insurance scheme that combines parametric and collaborative elements with a pool of surplus providers, while Medved (2025) examines dynamic pricing and solvency in peer-to-peer insurance and Nadler et al. (2023) propose a decentralized insurance protocol for DeFi risk transfer. Singh et al. (2024) propose BakUP, an automated, capital-efficient insurance protocol for decentralized finance, and Bekemeier et al. (2026) analyze how smart-contract-based insurance transfers DeFi risk. These works focus on risk-transfer design, pricing, and solvency at the product or protocol level. We focus on an implementation-level accounting property: whether the ledger's recorded revenue and loan headroom are supported by token inflows. The two perspectives are complementary; solvency models assume accounting states that an on-chain implementation may misstate.
+A growing literature examines blockchain-based insurance mechanisms. Dutta et al. (2023) propose a smart-contract-based parametric solution for transport and logistics insurance, Wang et al. (2023) design blockchain-enhanced smart contracts for insurance claims processing, and Feng (2023) discusses DeFi insurance models. Goffard and Loisel (2025) introduce a blockchain-based insurance scheme that combines parametric and collaborative elements with a pool of surplus providers, while Medved (2025) examines dynamic pricing and solvency in peer-to-peer insurance and Nadler et al. (2023) propose a decentralized insurance protocol for DeFi risk transfer. Singh et al. (2024) propose BakUP, an automated, capital-efficient insurance protocol for decentralized finance, and Bekemeier et al. (2026) analyze how smart-contract-based insurance transfers DeFi risk. These works focus on risk-transfer design, pricing, and solvency at the product or protocol level. We focus on an implementation-level accounting property: whether the ledger's recorded revenue and loan headroom are supported by token inflows. The two perspectives are complementary; solvency models assume accounting states that an on-chain implementation may misstate. Outside blockchain settings, computational insurance research has likewise extended the Merton deposit-insurance pricing framework to incorporate insurance limits and multiple factors (Yang et al., 2026). Pricing and solvency models of this kind treat the accounting state as an input, whereas the present study asks whether an on-chain implementation records that state faithfully.
 
 ### 3.5 Positioning in computational economics
 
@@ -358,11 +360,17 @@ Hildenbrandt, E., Saxena, M., Rodrigues, N., Zhu, X., Daian, P., Guth, D., Moore
 
 LeBaron, B., & Tesfatsion, L. (2008). Modeling macroeconomies as open-ended dynamic systems of interacting agents. *American Economic Review*, *98*(2), 246–250. https://doi.org/10.1257/aer.98.2.246
 
+Luo, K., Jin, N., & Ma, J. (2025). Concentrated liquidity in Ethereum blockchain’s digital asset trading: Insights from innovative back-testing algorithms. *Computational Economics*, *66*(5), 3607–3635. https://doi.org/10.1007/s10614-024-10823-x
+
+Mansurov, K., Semenov, A., Grigoriev, D., Radionov, A., & Ibragimov, R. (2024). Cryptocurrency exchange simulation. *Computational Economics*, *64*(5), 2585–2603. https://doi.org/10.1007/s10614-023-10495-z
+
 Mavridou, A., Laszka, A., Stachtiari, E., & Dubey, A. (2019). VeriSolid: Correct-by-design smart contracts for Ethereum. In *Financial cryptography and data security* (pp. 446–465). Springer. https://doi.org/10.1007/978-3-030-32101-7_27
 
 Medved, D. (2025). Dynamic pricing and solvency of peer-to-peer insurance: A framework for transparency, risk sharing, and financial sustainability. *Risk Management*, *27*(3), 11. https://doi.org/10.1057/s41283-025-00164-w
 
 Melnikov, I., Lebedeva, I., Petrov, A., & Yanovich, Y. (2025). DeFi risk assessment: MakerDAO loan portfolio case. *Blockchain: Research and Applications*, *6*(2), 100259. https://doi.org/10.1016/j.bcra.2024.100259
+
+Mussoi Almeida, L., Müller, F. M., & Perlin, M. S. (2025). Risk forecasting comparisons in decentralized finance: An approach in constant product market makers. *Computational Economics*, *65*(1), 395–428. https://doi.org/10.1007/s10614-024-10585-6
 
 Nadler, M., Bekemeier, F., & Schär, F. (2023). DeFi risk transfer: Towards a fully decentralized insurance protocol. In *2023 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)* (pp. 1–9). IEEE. https://doi.org/10.1109/ICBC56567.2023.10174937
 
@@ -371,6 +379,8 @@ Peng, R. D. (2011). Reproducible research in computational science. *Science*, *
 Qin, K., Zhou, L., Livshits, B., & Gervais, A. (2021). Attacking the DeFi ecosystem with flash loans for fun and profit. In *Financial cryptography and data security* (pp. 3–32). Springer. https://doi.org/10.1007/978-3-662-64322-8_1
 
 Singh, S. F., Michalopoulos, P., & Veneris, A. (2024). BakUP: Automated, flexible, and capital-efficient insurance protocol for decentralized finance. In *2024 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)* (pp. 235–239). IEEE. https://doi.org/10.1109/ICBC59979.2024.10634418
+
+Son, B., Park, S., Lee, J., & Jang, H. (2025). Optimal strategy in blockchain transaction issuances with CIR process. *Computational Economics*, *66*(5), 4137–4159. https://doi.org/10.1007/s10614-024-10839-3
 
 Tesfatsion, L. (2006). Agent-based computational economics: A constructive approach to economic theory. In *Handbook of computational economics* (Vol. 2, pp. 831–880). Elsevier. https://doi.org/10.1016/S1574-0021(05)02016-2
 
@@ -385,6 +395,8 @@ Werner, S., Perez, D., Gudgeon, L., Klages-Mundt, A., Harz, D., & Knottenbelt, W
 Wüstholz, V., & Christakis, M. (2020). Harvey: A greybox fuzzer for smart contracts. In *Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering* (pp. 1398–1409). ACM. https://doi.org/10.1145/3368089.3417064
 
 Yang, H., Gu, X., Chen, X., Zheng, L., & Cui, Z. (2024). CrossFuzz: Cross-contract fuzzing for smart contract vulnerability detection. *Science of Computer Programming*, *234*, 103076. https://doi.org/10.1016/j.scico.2023.103076
+
+Yang, X., Han, Q., Ni, J., & Li, L. (2026). Research on the expansion of deposit insurance pricing model based on the Merton option pricing framework. *Computational Economics*, *67*(2), 1109–1131. https://doi.org/10.1007/s10614-025-10876-6
 
 Yoon, S., & Choi, J.-Y. (2025). Formal specification and verification of smart contract-based loan management system using TLA+. *IEEE Access*, *13*, 62060–62070. https://doi.org/10.1109/ACCESS.2025.3558081
 

@@ -30,7 +30,7 @@ The author has no relevant financial or non-financial interests to disclose.
 
 ## Data availability
 
-The datasets and analysis artifacts generated and analyzed during the current study are available in the public GitHub repository at https://github.com/leeyonsei78/capstone_project_delta (directories `paper/`, `experiments/circular_collateral/`, and `paper/alt_computational_economics/`). The repository includes the simulator and harness source code, frozen preregistration parameters, all 3,000 raw Monte Carlo runs, aggregated statistics, Python and Solidity/EVM result files, Foundry and Hardhat logs, and the SHA-256 manifest. The experiment snapshot analyzed in this manuscript corresponds to commit `5b703822a146de27240cef2b1065d02c84fa5d15` of the repository's `main` branch.
+The datasets and analysis artifacts generated and analyzed during the current study are available in the public GitHub repository at https://github.com/leeyonsei78/capstone_project_delta (directories `paper/`, `experiments/circular_collateral/`, and `paper/computational_economics/`). The repository includes the simulator and harness source code, frozen preregistration parameters, all 3,000 raw Monte Carlo runs, aggregated statistics, Python and Solidity/EVM result files, Foundry and Hardhat logs, and the SHA-256 manifest. The experiment snapshot analyzed in this manuscript corresponds to commit `5b703822a146de27240cef2b1065d02c84fa5d15` of the repository's `main` branch.
 
 ## Article information
 
@@ -40,6 +40,6 @@ The datasets and analysis artifacts generated and analyzed during the current st
 
 **Peer review:** Double-anonymous; this title page is submitted separately from the anonymized manuscript.
 
-**Manuscript facts:** Abstract 238 words; 6 keywords; 7 tables; 4 figures supplied as `Fig1.png`–`Fig4.png` and also embedded in the manuscript.
+**Manuscript facts:** Abstract 238 words; 6 keywords; JEL classification C52, C63, G22, G32; 7 tables; 4 figures supplied as `Fig1.png`–`Fig4.png` and also embedded in the manuscript; 39 references.
 
 **Publication option:** Subscription publishing model (non-Open Access); no article publishing charge (APC).

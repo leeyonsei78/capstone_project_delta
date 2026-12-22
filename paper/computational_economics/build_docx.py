@@ -9,14 +9,15 @@ Writes (all in this directory):
     title_page_CompEcon.docx   title page with author details (separate file)
     COVER_LETTER_CompEcon.docx cover letter
 
-Computational Economics formatting notes (Submission guidelines, accessed 2026-12-20):
+Computational Economics formatting notes (Submission guidelines, accessed 2026-12-23):
 - double-anonymous review: author details only on the title page;
 - editable .docx, single-column layout;
-- abstract 150-250 words; 4-6 keywords;
+- abstract 150-250 words; 4-6 keywords; JEL classification codes (conventional in the journal);
 - references cited by name and year, reference list alphabetized (APA 7 style),
   journal names and book titles italicized, DOIs as full links;
 - Statements and Declarations section placed after the References section;
 - tables numbered with Arabic numerals and captions; figures named Fig1, Fig2, ...
+- submission portal: Snapp (Springer Nature Article Processing Platform).
 """
 from __future__ import annotations
 
